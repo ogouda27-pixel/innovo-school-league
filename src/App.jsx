@@ -24,6 +24,8 @@ import {
   Trash2,
   Award,
   Star,
+  GitBranch,
+  MessageSquareShare,
 } from "lucide-react";
 
 const FIREBASE_DB_URL =
@@ -41,7 +43,7 @@ const INITIAL_TEAMS = [
     id: "T1",
     group: "A",
     name: "Team 1",
-    color: "#2563eb",
+    color: "#1d4ed8",
     logo: "",
     captain: "بلال وائل طه",
     players: [
@@ -56,7 +58,7 @@ const INITIAL_TEAMS = [
     id: "T3",
     group: "A",
     name: "Team 3",
-    color: "#0891b2",
+    color: "#b45309",
     logo: "",
     captain: "محمد محمد ناجي أبو السعود",
     players: [
@@ -71,7 +73,7 @@ const INITIAL_TEAMS = [
     id: "T5",
     group: "A",
     name: "Team 5",
-    color: "#059669",
+    color: "#047857",
     logo: "",
     captain: "إياد محمد جلال أحمد",
     players: [
@@ -85,7 +87,7 @@ const INITIAL_TEAMS = [
     id: "T7",
     group: "A",
     name: "Team 7",
-    color: "#d97706",
+    color: "#6d28d9",
     logo: "",
     captain: "أحمد عبد الوهاب إبراهيم",
     players: [
@@ -115,7 +117,7 @@ const INITIAL_TEAMS = [
     id: "T4",
     group: "B",
     name: "Team 4",
-    color: "#db2777",
+    color: "#be185d",
     logo: "",
     captain: "مارك ملاك إدوار عزيز",
     players: [
@@ -130,7 +132,7 @@ const INITIAL_TEAMS = [
     id: "T6",
     group: "B",
     name: "Team 6",
-    color: "#dc2626",
+    color: "#b91c1c",
     logo: "",
     captain: "أحمد جمعة سيد أمين",
     players: [
@@ -145,7 +147,7 @@ const INITIAL_TEAMS = [
     id: "T8",
     group: "B",
     name: "Team 8",
-    color: "#4f46e5",
+    color: "#1e40af",
     logo: "",
     captain: "عبد الله حسين هاشم",
     players: [
@@ -181,6 +183,26 @@ const cleanPlayerName = (name = "") => name.replace(/\s*\(C\)\s*$/i, "").trim();
 
 const isCloudConfigured = () =>
   FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
+
+const getMatchWinnerLoser = (match) => {
+  if (
+    !match ||
+    match.status !== "finished" ||
+    match.homeScore === null ||
+    match.awayScore === null ||
+    match.homeScore === "" ||
+    match.awayScore === "" ||
+    !match.homeId ||
+    !match.awayId
+  ) {
+    return { winnerId: null, loserId: null };
+  }
+  const hs = Number(match.homeScore);
+  const as = Number(match.awayScore);
+  if (hs > as) return { winnerId: match.homeId, loserId: match.awayId };
+  if (as > hs) return { winnerId: match.awayId, loserId: match.homeId };
+  return { winnerId: null, loserId: null };
+};
 
 export default function App() {
   const [teams, setTeams] = useState(() => {
@@ -490,6 +512,63 @@ export default function App() {
     };
   }, [teams, matches]);
 
+  const resolvedMatches = useMemo(() => {
+    const groupAFinished =
+      matches
+        .filter((m) => m.group === "A")
+        .every((m) => m.status === "finished") && standings.A.length >= 2;
+    const groupBFinished =
+      matches
+        .filter((m) => m.group === "B")
+        .every((m) => m.status === "finished") && standings.B.length >= 2;
+
+    const a1 = groupAFinished ? standings.A[0]?.team?.id || null : null;
+    const a2 = groupAFinished ? standings.A[1]?.team?.id || null : null;
+    const b1 = groupBFinished ? standings.B[0]?.team?.id || null : null;
+    const b2 = groupBFinished ? standings.B[1]?.team?.id || null : null;
+
+    const baseKo = matches.map((m) => {
+      if (m.id === 13) {
+        return {
+          ...m,
+          homeId: m.homeId || a1,
+          awayId: m.awayId || b2,
+        };
+      }
+      if (m.id === 14) {
+        return {
+          ...m,
+          homeId: m.homeId || b1,
+          awayId: m.awayId || a2,
+        };
+      }
+      return m;
+    });
+
+    const sf1 = baseKo.find((m) => m.id === 13);
+    const sf2 = baseKo.find((m) => m.id === 14);
+    const res1 = getMatchWinnerLoser(sf1);
+    const res2 = getMatchWinnerLoser(sf2);
+
+    return baseKo.map((m) => {
+      if (m.id === 15) {
+        return {
+          ...m,
+          homeId: m.homeId || res1.loserId,
+          awayId: m.awayId || res2.loserId,
+        };
+      }
+      if (m.id === 16) {
+        return {
+          ...m,
+          homeId: m.homeId || res1.winnerId,
+          awayId: m.awayId || res2.winnerId,
+        };
+      }
+      return m;
+    });
+  }, [matches, standings]);
+
   const topScorers = useMemo(() => {
     const map = new Map();
 
@@ -651,8 +730,39 @@ export default function App() {
     });
   };
 
+  const handleShareMatchSummary = (match) => {
+    const hName = getTeam(match.homeId)?.name || match.homeLabel || "الطرف الأول";
+    const aName = getTeam(match.awayId)?.name || match.awayLabel || "الطرف الثاني";
+    const scoreText =
+      match.homeScore !== null && match.awayScore !== null
+        ? `${hName} (${match.homeScore}) - (${match.awayScore}) ${aName}`
+        : `${hName} vs ${aName}`;
+
+    const lines = [
+      `⚽ INNOVO SPORTS LEAGUE 2026–2027 (4×4)`,
+      `📌 ${match.stage} • ${match.date}`,
+      `🏆 النتيجة: ${scoreText}`,
+    ];
+
+    if (Array.isArray(match.scorers) && match.scorers.length > 0) {
+      const scorersList = match.scorers
+        .map((s) => `${s.playerName} (${getTeam(s.teamId)?.name || ""})`)
+        .join("، ");
+      lines.push(`🥅 الأهداف: ${scorersList}`);
+    }
+
+    if (match.motmPoster) {
+      lines.push(`⭐ بوستر رجل المباراة متاح على الموقع`);
+    }
+
+    lines.push(`🔗 ${window.location.href}`);
+
+    navigator.clipboard?.writeText(lines.join("\n"));
+    showToast("تم نسخ ملخص المباراة للمشاركة على واتساب");
+  };
+
   const filteredMatches = useMemo(() => {
-    return matches.filter((m) => {
+    return resolvedMatches.filter((m) => {
       if (groupFilter !== "ALL" && m.group !== groupFilter) return false;
       if (
         teamFilter !== "ALL" &&
@@ -662,7 +772,7 @@ export default function App() {
         return false;
       return true;
     });
-  }, [matches, groupFilter, teamFilter]);
+  }, [resolvedMatches, groupFilter, teamFilter]);
 
   const finishedCount = matches.filter((m) => m.status === "finished").length;
   const remainingCount = matches.length - finishedCount;
@@ -768,6 +878,11 @@ export default function App() {
     return list.length > 0 ? list : teams;
   }, [matchDraft, teams]);
 
+  const koMatches = useMemo(
+    () => resolvedMatches.filter((m) => m.group === "KO"),
+    [resolvedMatches]
+  );
+
   return (
     <div
       dir="rtl"
@@ -775,29 +890,36 @@ export default function App() {
       style={{
         backgroundImage: `url(${POSTER_BG_URL})`,
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: "center top",
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="pointer-events-none fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" />
+      {/* طبقة تعتيم وتدرج أزرق ملكي متناسقة مع ألوان بانر البطولة */}
+      <div
+        className="pointer-events-none fixed inset-0 backdrop-blur-[2px]"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2, 6, 23, 0.72) 0%, rgba(15, 23, 42, 0.62) 50%, rgba(2, 6, 23, 0.82) 100%)",
+        }}
+      />
 
       {/* علامة مائية خفيفة في زاوية الشاشة */}
       <div
         dir="ltr"
-        className="pointer-events-none fixed bottom-2.5 right-3 z-30 select-none rounded-lg bg-slate-950/55 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white/75 backdrop-blur-xs border border-white/10"
+        className="pointer-events-none fixed bottom-2.5 right-3 z-30 select-none rounded-lg bg-slate-950/65 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-blue-100/80 backdrop-blur-xs border border-blue-400/20"
       >
         © Omar Abdulrahman Gouda
       </div>
 
       <div className="relative z-10 flex min-h-screen flex-col">
         {toastMsg && (
-          <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-white/10">
+          <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-blue-400/20">
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
             <span>{toastMsg}</span>
           </div>
         )}
 
-        <header className="border-b border-white/15 bg-white/95 backdrop-blur-md shadow-sm">
+        <header className="border-b border-blue-500/20 bg-white/95 backdrop-blur-md shadow-sm">
           <div className="mx-auto max-w-6xl px-4 py-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
@@ -808,21 +930,21 @@ export default function App() {
                     className="h-14 w-14 rounded-2xl border border-slate-200 object-cover bg-white shadow-sm"
                   />
                 ) : (
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-500 text-white shadow-sm">
                     <Trophy className="h-7 w-7" />
                   </div>
                 )}
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                      INNOVO SCHOOL LEAGUE 2026
+                      INNOVO SPORTS LEAGUE 2026–2027
                     </h1>
                     <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700 border border-blue-200">
                       4 × 4
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
-                    Innovo Applied Technology School • ONE SCHOOL. ONE LEAGUE. ONE CHAMPION.
+                    Innovo Applied Technology School • DISCIPLINE • TEAMWORK • CHAMPIONSHIP
                   </p>
                 </div>
               </div>
@@ -904,6 +1026,17 @@ export default function App() {
                 >
                   <Trophy className="h-4 w-4" />
                   <span>ترتيب المجموعات</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab("knockout")}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                    activeTab === "knockout"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  <GitBranch className="h-4 w-4" />
+                  <span>الأدوار الإقصائية</span>
                 </button>
                 <button
                   onClick={() => setActiveTab("scorers")}
@@ -1035,7 +1168,7 @@ export default function App() {
                   return (
                     <div
                       key={match.id}
-                      className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4 shadow-sm transition hover:border-slate-300"
+                      className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4 shadow-sm transition hover:border-blue-300"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 text-xs text-slate-500">
                         <div className="flex flex-wrap items-center gap-2">
@@ -1052,7 +1185,7 @@ export default function App() {
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           {match.status === "live" && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">
                               <span className="h-2 w-2 animate-pulse rounded-full bg-rose-600" />
@@ -1068,6 +1201,18 @@ export default function App() {
                             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
                               لم تبدأ
                             </span>
+                          )}
+
+                          {match.status === "finished" && (
+                            <button
+                              type="button"
+                              onClick={() => handleShareMatchSummary(match)}
+                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 hover:bg-emerald-100"
+                              title="نسخ ملخص النتيجة لواتساب"
+                            >
+                              <MessageSquareShare className="h-3.5 w-3.5" />
+                              <span>مشاركة النتيجة</span>
+                            </button>
                           )}
 
                           {isAdmin && !isEditing && (
@@ -1190,7 +1335,7 @@ export default function App() {
                                   }
                                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                                 >
-                                  <option value="">غير محدد بعد</option>
+                                  <option value="">ترشيح تلقائي حسب الجدول</option>
                                   {teams.map((t) => (
                                     <option key={t.id} value={t.id}>
                                       {t.name}
@@ -1209,7 +1354,7 @@ export default function App() {
                                   }
                                   className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                                 >
-                                  <option value="">غير محدد بعد</option>
+                                  <option value="">ترشيح تلقائي حسب الجدول</option>
                                   {teams.map((t) => (
                                     <option key={t.id} value={t.id}>
                                       {t.name}
@@ -1559,86 +1704,162 @@ export default function App() {
           )}
 
           {activeTab === "standings" && (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              {[
-                { code: "A", title: "المجموعة الأولى (Group A)" },
-                { code: "B", title: "المجموعة الثانية (Group B)" },
-              ].map((grp) => (
-                <div
-                  key={grp.code}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm shadow-sm"
-                >
-                  <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between">
-                    <h2 className="font-extrabold text-slate-900">{grp.title}</h2>
-                    <span className="text-xs font-semibold text-emerald-700">
-                      يتأهل الأول والثاني لنصف النهائي
-                    </span>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-right text-xs sm:text-sm">
-                      <thead className="bg-slate-100/80 text-slate-600">
-                        <tr>
-                          <th className="px-3 py-2.5 font-bold">#</th>
-                          <th className="px-3 py-2.5 font-bold">الفريق</th>
-                          <th className="px-2 py-2.5 text-center font-bold">لعب</th>
-                          <th className="px-2 py-2.5 text-center font-bold">فوز</th>
-                          <th className="px-2 py-2.5 text-center font-bold">تعادل</th>
-                          <th className="px-2 py-2.5 text-center font-bold">خسارة</th>
-                          <th className="px-2 py-2.5 text-center font-bold">له:عليه</th>
-                          <th className="px-2 py-2.5 text-center font-bold">فارق</th>
-                          <th className="px-3 py-2.5 text-center font-extrabold text-blue-700">
-                            نقاط
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {standings[grp.code].map((row, idx) => (
-                          <tr
-                            key={row.team.id}
-                            className={idx < 2 ? "bg-emerald-50/40" : ""}
-                          >
-                            <td className="px-3 py-2.5 font-bold">
-                              <span
-                                className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
-                                  idx < 2
-                                    ? "bg-emerald-600 text-white"
-                                    : "bg-slate-100 text-slate-700"
-                                }`}
-                              >
-                                {idx + 1}
-                              </span>
-                            </td>
-                            <td className="px-3 py-2.5">
-                              {renderTeamBadge(row.team)}
-                            </td>
-                            <td className="px-2 py-2.5 text-center font-semibold">
-                              {row.played}
-                            </td>
-                            <td className="px-2 py-2.5 text-center text-emerald-700 font-bold">
-                              {row.won}
-                            </td>
-                            <td className="px-2 py-2.5 text-center text-slate-600">
-                              {row.drawn}
-                            </td>
-                            <td className="px-2 py-2.5 text-center text-rose-600">
-                              {row.lost}
-                            </td>
-                            <td className="px-2 py-2.5 text-center text-slate-700">
-                              {row.gf}:{row.ga}
-                            </td>
-                            <td className="px-2 py-2.5 text-center font-bold">
-                              {row.gd > 0 ? `+${row.gd}` : row.gd}
-                            </td>
-                            <td className="px-3 py-2.5 text-center text-base font-extrabold text-blue-700">
-                              {row.points}
-                            </td>
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                {[
+                  { code: "A", title: "المجموعة الأولى (Group A)" },
+                  { code: "B", title: "المجموعة الثانية (Group B)" },
+                ].map((grp) => (
+                  <div
+                    key={grp.code}
+                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm shadow-sm"
+                  >
+                    <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between">
+                      <h2 className="font-extrabold text-slate-900">{grp.title}</h2>
+                      <span className="text-xs font-semibold text-emerald-700">
+                        يتأهل الأول والثاني لنصف النهائي
+                      </span>
+                    </div>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-right text-xs sm:text-sm">
+                        <thead className="bg-slate-100/80 text-slate-600">
+                          <tr>
+                            <th className="px-3 py-2.5 font-bold">#</th>
+                            <th className="px-3 py-2.5 font-bold">الفريق</th>
+                            <th className="px-2 py-2.5 text-center font-bold">لعب</th>
+                            <th className="px-2 py-2.5 text-center font-bold">فوز</th>
+                            <th className="px-2 py-2.5 text-center font-bold">تعادل</th>
+                            <th className="px-2 py-2.5 text-center font-bold">خسارة</th>
+                            <th className="px-2 py-2.5 text-center font-bold">له:عليه</th>
+                            <th className="px-2 py-2.5 text-center font-bold">فارق</th>
+                            <th className="px-2 py-2.5 text-center font-bold" title="نقاط اللعب النظيف (الأقل أفضل)">
+                              لعب نظيف
+                            </th>
+                            <th className="px-3 py-2.5 text-center font-extrabold text-blue-700">
+                              نقاط
+                            </th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {standings[grp.code].map((row, idx) => (
+                            <tr
+                              key={row.team.id}
+                              className={idx < 2 ? "bg-emerald-50/40" : ""}
+                            >
+                              <td className="px-3 py-2.5 font-bold">
+                                <span
+                                  className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
+                                    idx < 2
+                                      ? "bg-emerald-600 text-white"
+                                      : "bg-slate-100 text-slate-700"
+                                  }`}
+                                >
+                                  {idx + 1}
+                                </span>
+                              </td>
+                              <td className="px-3 py-2.5">
+                                {renderTeamBadge(row.team)}
+                              </td>
+                              <td className="px-2 py-2.5 text-center font-semibold">
+                                {row.played}
+                              </td>
+                              <td className="px-2 py-2.5 text-center text-emerald-700 font-bold">
+                                {row.won}
+                              </td>
+                              <td className="px-2 py-2.5 text-center text-slate-600">
+                                {row.drawn}
+                              </td>
+                              <td className="px-2 py-2.5 text-center text-rose-600">
+                                {row.lost}
+                              </td>
+                              <td className="px-2 py-2.5 text-center text-slate-700">
+                                {row.gf}:{row.ga}
+                              </td>
+                              <td className="px-2 py-2.5 text-center font-bold">
+                                {row.gd > 0 ? `+${row.gd}` : row.gd}
+                              </td>
+                              <td className="px-2 py-2.5 text-center text-xs font-bold text-slate-600">
+                                {row.fairPlayScore}
+                              </td>
+                              <td className="px-3 py-2.5 text-center text-base font-extrabold text-blue-700">
+                                {row.points}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
+                ))}
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong>معايير الترتيب:</strong> النقاط (2 للفوز، 1 للتعادل) ← المواجهات المباشرة ← فارق الأهداف ← الأهداف المسجلة ← اللعب النظيف.
+                </span>
+                <span>
+                  <strong>اللعب النظيف:</strong> بطاقة صفراء = 1 نقطة، بطاقة حمراء = 3 نقاط (الأقل أفضل).
+                </span>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "knockout" && (
+            <div className="space-y-4">
+              <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-extrabold text-slate-900">
+                    شجرة الأدوار الإقصائية (Knockout Stage)
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    يتم ترشيح الفرق تلقائياً فور انتهاء مباريات المجموعات، ويمكن للمشرف تعديل أي طرف يدوياً من تبويب النتائج.
+                  </p>
                 </div>
-              ))}
+                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 border border-blue-200">
+                  النهائي: الخميس 31 ديسمبر 2026
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {koMatches.map((m) => {
+                  const hTeam = getTeam(m.homeId);
+                  const aTeam = getTeam(m.awayId);
+                  const isFinal = m.id === 16;
+                  return (
+                    <div
+                      key={m.id}
+                      className={`rounded-2xl border p-4 shadow-sm backdrop-blur-sm ${
+                        isFinal
+                          ? "border-amber-400 bg-amber-50/95"
+                          : "border-slate-200 bg-white/95"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between border-b border-slate-200/70 pb-2 text-xs">
+                        <span className="font-extrabold text-slate-900">
+                          {isFinal ? "🏆 " : ""}
+                          {m.stage}
+                        </span>
+                        <span className="text-slate-500">{m.date}</span>
+                      </div>
+
+                      <div className="mt-3 space-y-2.5">
+                        <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 border border-slate-200/70">
+                          {renderTeamBadge(hTeam, m.homeLabel)}
+                          <span className="text-base font-extrabold text-slate-900">
+                            {m.homeScore ?? "-"}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 border border-slate-200/70">
+                          {renderTeamBadge(aTeam, m.awayLabel)}
+                          <span className="text-base font-extrabold text-slate-900">
+                            {m.awayScore ?? "-"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
 
@@ -2042,10 +2263,9 @@ export default function App() {
           )}
         </main>
 
-        {/* Footer */}
         <footer
           dir="ltr"
-          className="mt-8 border-t border-white/15 bg-slate-950/85 py-4 text-center backdrop-blur-md"
+          className="mt-8 border-t border-blue-400/20 bg-slate-950/90 py-4 text-center backdrop-blur-md"
         >
           <p className="text-xs font-semibold tracking-wide text-slate-300">
             © 2026 <span className="font-extrabold text-white">Omar Abdulrahman Gouda</span> • Innovo School League
