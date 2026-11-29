@@ -23,10 +23,13 @@ import {
   Plus,
   Trash2,
   Award,
+  Star,
 } from "lucide-react";
 
 const FIREBASE_DB_URL =
   "https://innovo-school-league-default-rtdb.europe-west1.firebasedatabase.app";
+
+const POSTER_BG_URL = "/poster.jpg";
 
 const INITIAL_ADMIN = {
   email: "admin@innovo.edu.eg",
@@ -156,22 +159,22 @@ const INITIAL_TEAMS = [
 ];
 
 const INITIAL_MATCHES = [
-  { id: 1, stage: "Group A - الجولة 1", group: "A", date: "الخميس 26 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T3", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 2, stage: "Group A - الجولة 1", group: "A", date: "الأحد 29 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "T5", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 3, stage: "Group B - الجولة 1", group: "B", date: "الثلاثاء 1 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T4", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 4, stage: "Group B - الجولة 1", group: "B", date: "الخميس 3 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T6", awayId: "T8", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 5, stage: "Group A - الجولة 2", group: "A", date: "الأحد 6 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T5", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 6, stage: "Group A - الجولة 2", group: "A", date: "الثلاثاء 8 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T3", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 7, stage: "Group B - الجولة 2", group: "B", date: "الخميس 10 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T6", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 8, stage: "Group B - الجولة 2", group: "B", date: "الأحد 13 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T4", awayId: "T8", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 9, stage: "Group A - الجولة 3", group: "A", date: "الثلاثاء 15 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 10, stage: "Group A - الجولة 3", group: "A", date: "الخميس 17 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T3", awayId: "T5", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 11, stage: "Group B - الجولة 3", group: "B", date: "الأحد 20 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T8", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 12, stage: "Group B - الجولة 3", group: "B", date: "الثلاثاء 22 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T4", awayId: "T6", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 13, stage: "نصف النهائي 1", group: "KO", date: "الخميس 24 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "أول المجموعة A", awayLabel: "ثاني المجموعة B", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 14, stage: "نصف النهائي 2", group: "KO", date: "الأحد 27 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "أول المجموعة B", awayLabel: "ثاني المجموعة A", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 15, stage: "تحديد المركز الثالث", group: "KO", date: "الثلاثاء 29 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "خاسر نصف النهائي 1", awayLabel: "خاسر نصف النهائي 2", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
-  { id: 16, stage: "المباراة النهائية", group: "KO", date: "الخميس 31 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "فائز نصف النهائي 1", awayLabel: "فائز نصف النهائي 2", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], note: "" },
+  { id: 1, stage: "Group A - الجولة 1", group: "A", date: "الخميس 26 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T3", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 2, stage: "Group A - الجولة 1", group: "A", date: "الأحد 29 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "T5", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 3, stage: "Group B - الجولة 1", group: "B", date: "الثلاثاء 1 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T4", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 4, stage: "Group B - الجولة 1", group: "B", date: "الخميس 3 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T6", awayId: "T8", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 5, stage: "Group A - الجولة 2", group: "A", date: "الأحد 6 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T5", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 6, stage: "Group A - الجولة 2", group: "A", date: "الثلاثاء 8 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T3", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 7, stage: "Group B - الجولة 2", group: "B", date: "الخميس 10 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T6", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 8, stage: "Group B - الجولة 2", group: "B", date: "الأحد 13 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T4", awayId: "T8", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 9, stage: "Group A - الجولة 3", group: "A", date: "الثلاثاء 15 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 10, stage: "Group A - الجولة 3", group: "A", date: "الخميس 17 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T3", awayId: "T5", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 11, stage: "Group B - الجولة 3", group: "B", date: "الأحد 20 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T8", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 12, stage: "Group B - الجولة 3", group: "B", date: "الثلاثاء 22 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T4", awayId: "T6", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 13, stage: "نصف النهائي 1", group: "KO", date: "الخميس 24 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "أول المجموعة A", awayLabel: "ثاني المجموعة B", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 14, stage: "نصف النهائي 2", group: "KO", date: "الأحد 27 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "أول المجموعة B", awayLabel: "ثاني المجموعة A", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 15, stage: "تحديد المركز الثالث", group: "KO", date: "الثلاثاء 29 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "خاسر نصف النهائي 1", awayLabel: "خاسر نصف النهائي 2", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
+  { id: 16, stage: "المباراة النهائية", group: "KO", date: "الخميس 31 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "فائز نصف النهائي 1", awayLabel: "فائز نصف النهائي 2", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
 ];
 
 const cleanPlayerName = (name = "") => name.replace(/\s*\(C\)\s*$/i, "").trim();
@@ -229,6 +232,7 @@ export default function App() {
   const [scorerTeamId, setScorerTeamId] = useState("");
   const [scorerPlayerName, setScorerPlayerName] = useState("");
   const [newPlayerDrafts, setNewPlayerDrafts] = useState({});
+  const [previewPosterModal, setPreviewPosterModal] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
   const [cloudStatus, setCloudStatus] = useState(
     isCloudConfigured() ? "connected" : "local"
@@ -284,6 +288,7 @@ export default function App() {
               data.matches.map((m) => ({
                 ...m,
                 scorers: Array.isArray(m.scorers) ? m.scorers : [],
+                motmPoster: typeof m.motmPoster === "string" ? m.motmPoster : "",
               }))
             );
           }
@@ -350,14 +355,14 @@ export default function App() {
     showToast("تم نسخ رابط المتابعة لمشاركته مع المدرسة والطلاب");
   };
 
-  const handleImageUpload = (e, callback) => {
+  const handleImageUpload = (e, callback, successText = "تم رفع الصورة بنجاح") => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
         callback(reader.result);
-        showToast("تم تحديث الشعار بنجاح");
+        showToast(successText);
       }
     };
     reader.readAsDataURL(file);
@@ -533,6 +538,7 @@ export default function App() {
       homeRed: match.homeRed ?? 0,
       awayRed: match.awayRed ?? 0,
       scorers: Array.isArray(match.scorers) ? match.scorers : [],
+      motmPoster: typeof match.motmPoster === "string" ? match.motmPoster : "",
       note: match.note || "",
     });
     setScorerTeamId(defaultTeam);
@@ -617,6 +623,8 @@ export default function App() {
             homeRed: Number(matchDraft.homeRed || 0),
             awayRed: Number(matchDraft.awayRed || 0),
             scorers: Array.isArray(matchDraft.scorers) ? matchDraft.scorers : [],
+            motmPoster:
+              typeof matchDraft.motmPoster === "string" ? matchDraft.motmPoster : "",
             note: matchDraft.note,
           }
         : m
@@ -625,7 +633,7 @@ export default function App() {
     syncToCloud(teams, nextMatches, leagueLogo);
     setEditingMatchId(null);
     setMatchDraft(null);
-    showToast("تم حفظ النتيجة والهدافين ومزامنتها للطلاب");
+    showToast("تم حفظ النتيجة والهدافين وبوستر رجل المباراة");
   };
 
   const applyWalkover = (winnerSide) => {
@@ -683,6 +691,7 @@ export default function App() {
           ? parsed.matches.map((m) => ({
               ...m,
               scorers: Array.isArray(m.scorers) ? m.scorers : [],
+              motmPoster: typeof m.motmPoster === "string" ? m.motmPoster : "",
             }))
           : matches;
         const nextLogo =
@@ -760,1176 +769,1323 @@ export default function App() {
   }, [matchDraft, teams]);
 
   return (
-    <div dir="rtl" className="min-h-screen bg-slate-50 text-slate-900">
-      {toastMsg && (
-        <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-          <span>{toastMsg}</span>
-        </div>
-      )}
+    <div
+      dir="rtl"
+      className="relative min-h-screen bg-slate-950 text-slate-900"
+      style={{
+        backgroundImage: `url(${POSTER_BG_URL})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      <div className="pointer-events-none fixed inset-0 bg-slate-950/65 backdrop-blur-[2px]" />
 
-      <header className="border-b border-slate-200 bg-white shadow-sm">
-        <div className="mx-auto max-w-6xl px-4 py-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              {leagueLogo ? (
-                <img
-                  src={leagueLogo}
-                  alt="شعار البطولة"
-                  className="h-14 w-14 rounded-2xl border border-slate-200 object-cover bg-white shadow-sm"
-                />
-              ) : (
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
-                  <Trophy className="h-7 w-7" />
-                </div>
-              )}
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                    INNOVO SCHOOL LEAGUE 2026
-                  </h1>
-                  <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700 border border-blue-200">
-                    4 × 4
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
-                  Innovo Applied Technology School • ONE SCHOOL. ONE LEAGUE. ONE CHAMPION.
-                </p>
-              </div>
-            </div>
+      {/* علامة مائية خفيفة في زاوية الشاشة */}
+      <div
+        dir="ltr"
+        className="pointer-events-none fixed bottom-2.5 right-3 z-30 select-none rounded-lg bg-slate-950/55 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white/75 backdrop-blur-xs border border-white/10"
+      >
+        © Omar Abdulrahman Gouda
+      </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                <Share2 className="h-4 w-4 text-blue-600" />
-                <span>مشاركة للطلاب</span>
-              </button>
-
-              {isAdmin ? (
-                <button
-                  onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-rose-700"
-                >
-                  <LogOut className="h-4 w-4" />
-                  <span>خروج المشرف</span>
-                </button>
-              ) : (
-                <button
-                  onClick={() => setShowLoginModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-slate-800"
-                >
-                  <Lock className="h-4 w-4 text-amber-400" />
-                  <span>دخول المشرف</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-              <div className="text-xs text-slate-500">إجمالي المباريات</div>
-              <div className="mt-1 text-lg font-extrabold text-slate-900">16 مباراة</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-              <div className="text-xs text-slate-500">المباريات المنتهية</div>
-              <div className="mt-1 text-lg font-extrabold text-emerald-600">
-                {finishedCount}
-              </div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-              <div className="text-xs text-slate-500">المباريات المتبقية</div>
-              <div className="mt-1 text-lg font-extrabold text-blue-600">
-                {remainingCount}
-              </div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-              <div className="text-xs text-slate-500">موعد النهائي</div>
-              <div className="mt-1 text-sm font-extrabold text-slate-900">
-                الخميس 31 ديسمبر 2026
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-            <nav className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setActiveTab("matches")}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
-                  activeTab === "matches"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                <Calendar className="h-4 w-4" />
-                <span>النتائج والجدول</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("standings")}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
-                  activeTab === "standings"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                <Trophy className="h-4 w-4" />
-                <span>ترتيب المجموعات</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("scorers")}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
-                  activeTab === "scorers"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                <Award className="h-4 w-4" />
-                <span>الهدافون</span>
-              </button>
-              <button
-                onClick={() => setActiveTab("teams")}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
-                  activeTab === "teams"
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                <Users className="h-4 w-4" />
-                <span>الفرق واللاعبون</span>
-              </button>
-              {isAdmin && (
-                <button
-                  onClick={() => setActiveTab("admin")}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
-                    activeTab === "admin"
-                      ? "bg-amber-500 text-slate-950 shadow-sm"
-                      : "bg-amber-100 text-amber-900 hover:bg-amber-200"
-                  }`}
-                >
-                  <Shield className="h-4 w-4" />
-                  <span>إدارة الفرق واللوجو</span>
-                </button>
-              )}
-            </nav>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border bg-slate-50 border-slate-200 text-slate-600">
-                <Cloud
-                  className={`h-3.5 w-3.5 ${
-                    cloudStatus === "connected"
-                      ? "text-emerald-600"
-                      : "text-amber-500"
-                  }`}
-                />
-                <span>
-                  {cloudStatus === "connected"
-                    ? "مزامنة سحابية حية"
-                    : "تخزين محلي"}
-                </span>
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border bg-slate-50 border-slate-200 text-slate-600">
-                {isAdmin ? (
-                  <>
-                    <Unlock className="h-3.5 w-3.5 text-emerald-600" />
-                    <span className="text-emerald-700">وضع المشرف: التعديل مفعّل</span>
-                  </>
-                ) : (
-                  <>
-                    <Lock className="h-3.5 w-3.5 text-slate-500" />
-                    <span>وضع المتابعة للطلاب (للقراءة فقط)</span>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-6xl px-4 py-6">
-        {activeTab === "matches" && (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
-                  <Filter className="h-3.5 w-3.5" />
-                  تصفية:
-                </span>
-                {[
-                  { id: "ALL", label: "الكل (16)" },
-                  { id: "A", label: "Group A" },
-                  { id: "B", label: "Group B" },
-                  { id: "KO", label: "الأدوار الإقصائية" },
-                ].map((f) => (
-                  <button
-                    key={f.id}
-                    onClick={() => setGroupFilter(f.id)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                      groupFilter === f.id
-                        ? "bg-slate-900 text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-
-              <select
-                value={teamFilter}
-                onChange={(e) => setTeamFilter(e.target.value)}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none"
-              >
-                <option value="ALL">كل الفرق</option>
-                {teams.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name} (Group {t.group})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="space-y-3">
-              {filteredMatches.map((match) => {
-                const homeTeam = getTeam(match.homeId);
-                const awayTeam = getTeam(match.awayId);
-                const isEditing = editingMatchId === match.id && isAdmin;
-                const matchScorers = Array.isArray(match.scorers) ? match.scorers : [];
-                const homeScorers = matchScorers.filter(
-                  (s) => s.teamId === match.homeId
-                );
-                const awayScorers = matchScorers.filter(
-                  (s) => s.teamId === match.awayId
-                );
-
-                return (
-                  <div
-                    key={match.id}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-slate-300"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 text-xs text-slate-500">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 font-bold text-slate-700">
-                          مباراة #{match.id}
-                        </span>
-                        <span className="font-semibold text-blue-700">{match.stage}</span>
-                        <span>•</span>
-                        <span>{match.date}</span>
-                        <span>•</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" />
-                          {match.time}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        {match.status === "live" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">
-                            <span className="h-2 w-2 animate-pulse rounded-full bg-rose-600" />
-                            مباشر الآن
-                          </span>
-                        )}
-                        {match.status === "finished" && (
-                          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                            انتهت
-                          </span>
-                        )}
-                        {match.status === "upcoming" && (
-                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
-                            لم تبدأ
-                          </span>
-                        )}
-
-                        {isAdmin && !isEditing && (
-                          <button
-                            onClick={() => startEditMatch(match)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100"
-                          >
-                            <Edit3 className="h-3.5 w-3.5" />
-                            <span>تعديل النتيجة والهدافين</span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {!isEditing ? (
-                      <>
-                        <div className="mt-3 flex flex-col items-center justify-between gap-4 sm:flex-row">
-                          <div className="flex w-full items-center justify-between sm:w-2/5 sm:justify-start">
-                            {renderTeamBadge(homeTeam, match.homeLabel || "سيُحدد")}
-                            {(match.homeYellow > 0 || match.homeRed > 0) && (
-                              <div className="flex items-center gap-1 text-xs">
-                                {match.homeYellow > 0 && (
-                                  <span className="rounded bg-amber-300 px-1.5 py-0.5 font-bold text-slate-900">
-                                    {match.homeYellow}🟨
-                                  </span>
-                                )}
-                                {match.homeRed > 0 && (
-                                  <span className="rounded bg-rose-600 px-1.5 py-0.5 font-bold text-white">
-                                    {match.homeRed}🟥
-                                  </span>
-                                )}
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="flex items-center justify-center gap-3 rounded-xl bg-slate-900 px-5 py-2 text-lg font-extrabold text-white">
-                            <span>{match.homeScore ?? "-"}</span>
-                            <span className="text-slate-400">:</span>
-                            <span>{match.awayScore ?? "-"}</span>
-                          </div>
-
-                          <div className="flex w-full items-center justify-between sm:w-2/5 sm:justify-end">
-                            {(match.awayYellow > 0 || match.awayRed > 0) && (
-                              <div className="mr-2 flex items-center gap-1 text-xs">
-                                {match.awayYellow > 0 && (
-                                  <span className="rounded bg-amber-300 px-1.5 py-0.5 font-bold text-slate-900">
-                                    {match.awayYellow}🟨
-                                  </span>
-                                )}
-                                {match.awayRed > 0 && (
-                                  <span className="rounded bg-rose-600 px-1.5 py-0.5 font-bold text-white">
-                                    {match.awayRed}🟥
-                                  </span>
-                                )}
-                              </div>
-                            )}
-                            {renderTeamBadge(awayTeam, match.awayLabel || "سيُحدد")}
-                          </div>
-                        </div>
-
-                        {matchScorers.length > 0 && (
-                          <div className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-2.5 text-xs sm:grid-cols-2">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {homeScorers.length > 0 && (
-                                <>
-                                  <span className="font-bold text-slate-500">
-                                    أهداف {homeTeam?.name}:
-                                  </span>
-                                  {homeScorers.map((sc) => (
-                                    <span
-                                      key={sc.id}
-                                      className="rounded-md bg-blue-50 px-2 py-0.5 font-semibold text-blue-800 border border-blue-100"
-                                    >
-                                      ⚽ {sc.playerName}
-                                    </span>
-                                  ))}
-                                </>
-                              )}
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
-                              {awayScorers.length > 0 && (
-                                <>
-                                  <span className="font-bold text-slate-500">
-                                    أهداف {awayTeam?.name}:
-                                  </span>
-                                  {awayScorers.map((sc) => (
-                                    <span
-                                      key={sc.id}
-                                      className="rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800 border border-emerald-100"
-                                    >
-                                      ⚽ {sc.playerName}
-                                    </span>
-                                  ))}
-                                </>
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <div className="mt-4 space-y-4 rounded-xl bg-slate-50 p-4 border border-slate-200">
-                        {match.group === "KO" && (
-                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                            <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
-                                الطرف الأول ({match.homeLabel})
-                              </label>
-                              <select
-                                value={matchDraft.homeId}
-                                onChange={(e) =>
-                                  setMatchDraft({ ...matchDraft, homeId: e.target.value })
-                                }
-                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                              >
-                                <option value="">غير محدد بعد</option>
-                                {teams.map((t) => (
-                                  <option key={t.id} value={t.id}>
-                                    {t.name}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-                            <div>
-                              <label className="mb-1 block text-xs font-bold text-slate-700">
-                                الطرف الثاني ({match.awayLabel})
-                              </label>
-                              <select
-                                value={matchDraft.awayId}
-                                onChange={(e) =>
-                                  setMatchDraft({ ...matchDraft, awayId: e.target.value })
-                                }
-                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                              >
-                                <option value="">غير محدد بعد</option>
-                                {teams.map((t) => (
-                                  <option key={t.id} value={t.id}>
-                                    {t.name}
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                          <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
-                              أهداف {homeTeam?.name || "الطرف 1"}
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              value={matchDraft.homeScore}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, homeScore: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-base font-bold"
-                            />
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
-                              أهداف {awayTeam?.name || "الطرف 2"}
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              value={matchDraft.awayScore}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, awayScore: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-base font-bold"
-                            />
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
-                              حالة المباراة
-                            </label>
-                            <select
-                              value={matchDraft.status}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, status: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
-                            >
-                              <option value="upcoming">لم تبدأ</option>
-                              <option value="live">مباشر الآن</option>
-                              <option value="finished">انتهت</option>
-                            </select>
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-xs font-bold text-slate-700">
-                              انسحاب سريع (3 - 0)
-                            </label>
-                            <div className="flex gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => applyWalkover("home")}
-                                className="flex-1 rounded-lg bg-amber-100 px-2 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
-                              >
-                                فوز الأول 3-0
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => applyWalkover("away")}
-                                className="flex-1 rounded-lg bg-amber-100 px-2 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
-                              >
-                                فوز الثاني 3-0
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-extrabold text-slate-800">
-                              ⚽ مسجّلو الأهداف في المباراة
-                            </span>
-                            <span className="text-[11px] text-slate-500">
-                              إضافة هدف تزود نتيجة الفريق تلقائياً (+1)
-                            </span>
-                          </div>
-
-                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                            <select
-                              value={scorerTeamId}
-                              onChange={(e) => {
-                                const tid = e.target.value;
-                                setScorerTeamId(tid);
-                                const firstP = cleanPlayerName(
-                                  getTeam(tid)?.players?.[0] || ""
-                                );
-                                setScorerPlayerName(firstP);
-                              }}
-                              className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800"
-                            >
-                              <option value="">اختر الفريق</option>
-                              {activeDraftTeams.map((t) => (
-                                <option key={t.id} value={t.id}>
-                                  {t.name}
-                                </option>
-                              ))}
-                            </select>
-
-                            <select
-                              value={scorerPlayerName}
-                              onChange={(e) => setScorerPlayerName(e.target.value)}
-                              className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800"
-                            >
-                              <option value="">اختر اللاعب</option>
-                              {(getTeam(scorerTeamId)?.players || []).map((pl, i) => {
-                                const clean = cleanPlayerName(pl);
-                                return (
-                                  <option key={i} value={clean}>
-                                    {clean}
-                                  </option>
-                                );
-                              })}
-                            </select>
-
-                            <button
-                              type="button"
-                              onClick={() => handleAddScorer(true)}
-                              className="inline-flex items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                              <span>إضافة هدف</span>
-                            </button>
-                          </div>
-
-                          {(matchDraft.scorers || []).length > 0 && (
-                            <div className="flex flex-wrap gap-2 pt-1">
-                              {(matchDraft.scorers || []).map((sc) => {
-                                const tObj = getTeam(sc.teamId);
-                                return (
-                                  <span
-                                    key={sc.id}
-                                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800 border border-slate-200"
-                                  >
-                                    <span>⚽ {sc.playerName}</span>
-                                    <span className="text-[11px] text-slate-500">
-                                      ({tObj?.name || sc.teamId})
-                                    </span>
-                                    <button
-                                      type="button"
-                                      onClick={() => handleRemoveScorer(sc.id, true)}
-                                      className="text-rose-600 hover:text-rose-800"
-                                      title="حذف الهدف"
-                                    >
-                                      <Trash2 className="h-3.5 w-3.5" />
-                                    </button>
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                          <div>
-                            <label className="mb-1 block text-xs text-slate-600">
-                              صفراء (الطرف 1)
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              value={matchDraft.homeYellow}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, homeYellow: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                            />
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-xs text-slate-600">
-                              حمراء (الطرف 1)
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              value={matchDraft.homeRed}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, homeRed: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                            />
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-xs text-slate-600">
-                              صفراء (الطرف 2)
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              value={matchDraft.awayYellow}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, awayYellow: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                            />
-                          </div>
-                          <div>
-                            <label className="mb-1 block text-xs text-slate-600">
-                              حمراء (الطرف 2)
-                            </label>
-                            <input
-                              type="number"
-                              min="0"
-                              value={matchDraft.awayRed}
-                              onChange={(e) =>
-                                setMatchDraft({ ...matchDraft, awayRed: e.target.value })
-                              }
-                              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
-                            />
-                          </div>
-                        </div>
-
-                        <div>
-                          <label className="mb-1 block text-xs text-slate-600">
-                            ملاحظة المباراة (اختياري)
-                          </label>
-                          <input
-                            type="text"
-                            value={matchDraft.note}
-                            onChange={(e) =>
-                              setMatchDraft({ ...matchDraft, note: e.target.value })
-                            }
-                            placeholder="مثال: ركلات ترجيح / انسحاب / إيقاف..."
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
-                          />
-                        </div>
-
-                        <div className="flex justify-end gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingMatchId(null);
-                              setMatchDraft(null);
-                            }}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                            <span>إلغاء</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => saveMatchEdit(match.id)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
-                          >
-                            <Check className="h-3.5 w-3.5" />
-                            <span>حفظ النتيجة</span>
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {match.note && (
-                      <div className="mt-2.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 border border-amber-200/70">
-                        {match.note}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+      <div className="relative z-10 flex min-h-screen flex-col">
+        {toastMsg && (
+          <div className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl border border-white/10">
+            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <span>{toastMsg}</span>
           </div>
         )}
 
-        {activeTab === "standings" && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {[
-              { code: "A", title: "المجموعة الأولى (Group A)" },
-              { code: "B", title: "المجموعة الثانية (Group B)" },
-            ].map((grp) => (
-              <div
-                key={grp.code}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-              >
-                <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between">
-                  <h2 className="font-extrabold text-slate-900">{grp.title}</h2>
-                  <span className="text-xs font-semibold text-emerald-700">
-                    يتأهل الأول والثاني لنصف النهائي
+        <header className="border-b border-white/15 bg-white/95 backdrop-blur-md shadow-sm">
+          <div className="mx-auto max-w-6xl px-4 py-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                {leagueLogo ? (
+                  <img
+                    src={leagueLogo}
+                    alt="شعار البطولة"
+                    className="h-14 w-14 rounded-2xl border border-slate-200 object-cover bg-white shadow-sm"
+                  />
+                ) : (
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
+                    <Trophy className="h-7 w-7" />
+                  </div>
+                )}
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                      INNOVO SCHOOL LEAGUE 2026
+                    </h1>
+                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700 border border-blue-200">
+                      4 × 4
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
+                    Innovo Applied Technology School • ONE SCHOOL. ONE LEAGUE. ONE CHAMPION.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={handleCopyLink}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                >
+                  <Share2 className="h-4 w-4 text-blue-600" />
+                  <span>مشاركة للطلاب</span>
+                </button>
+
+                {isAdmin ? (
+                  <button
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-rose-700"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>خروج المشرف</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setShowLoginModal(true)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-slate-800"
+                  >
+                    <Lock className="h-4 w-4 text-amber-400" />
+                    <span>دخول المشرف</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
+                <div className="text-xs text-slate-500">إجمالي المباريات</div>
+                <div className="mt-1 text-lg font-extrabold text-slate-900">16 مباراة</div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
+                <div className="text-xs text-slate-500">المباريات المنتهية</div>
+                <div className="mt-1 text-lg font-extrabold text-emerald-600">
+                  {finishedCount}
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
+                <div className="text-xs text-slate-500">المباريات المتبقية</div>
+                <div className="mt-1 text-lg font-extrabold text-blue-600">
+                  {remainingCount}
+                </div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
+                <div className="text-xs text-slate-500">موعد النهائي</div>
+                <div className="mt-1 text-sm font-extrabold text-slate-900">
+                  الخميس 31 ديسمبر 2026
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+              <nav className="flex flex-wrap gap-2">
+                <button
+                  onClick={() => setActiveTab("matches")}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                    activeTab === "matches"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>النتائج والجدول</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab("standings")}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                    activeTab === "standings"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  <Trophy className="h-4 w-4" />
+                  <span>ترتيب المجموعات</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab("scorers")}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                    activeTab === "scorers"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  <Award className="h-4 w-4" />
+                  <span>الهدافون</span>
+                </button>
+                <button
+                  onClick={() => setActiveTab("teams")}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                    activeTab === "teams"
+                      ? "bg-blue-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  <Users className="h-4 w-4" />
+                  <span>الفرق واللاعبون</span>
+                </button>
+                {isAdmin && (
+                  <button
+                    onClick={() => setActiveTab("admin")}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                      activeTab === "admin"
+                        ? "bg-amber-500 text-slate-950 shadow-sm"
+                        : "bg-amber-100 text-amber-900 hover:bg-amber-200"
+                    }`}
+                  >
+                    <Shield className="h-4 w-4" />
+                    <span>إدارة الفرق واللوجو</span>
+                  </button>
+                )}
+              </nav>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border bg-slate-50 border-slate-200 text-slate-600">
+                  <Cloud
+                    className={`h-3.5 w-3.5 ${
+                      cloudStatus === "connected"
+                        ? "text-emerald-600"
+                        : "text-amber-500"
+                    }`}
+                  />
+                  <span>
+                    {cloudStatus === "connected"
+                      ? "مزامنة سحابية حية"
+                      : "تخزين محلي"}
                   </span>
                 </div>
+
+                <div className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border bg-slate-50 border-slate-200 text-slate-600">
+                  {isAdmin ? (
+                    <>
+                      <Unlock className="h-3.5 w-3.5 text-emerald-600" />
+                      <span className="text-emerald-700">وضع المشرف: التعديل مفعّل</span>
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="h-3.5 w-3.5 text-slate-500" />
+                      <span>وضع المتابعة للطلاب (للقراءة فقط)</span>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+          {activeTab === "matches" && (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+                    <Filter className="h-3.5 w-3.5" />
+                    تصفية:
+                  </span>
+                  {[
+                    { id: "ALL", label: "الكل (16)" },
+                    { id: "A", label: "Group A" },
+                    { id: "B", label: "Group B" },
+                    { id: "KO", label: "الأدوار الإقصائية" },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      onClick={() => setGroupFilter(f.id)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                        groupFilter === f.id
+                          ? "bg-slate-900 text-white"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
+                <select
+                  value={teamFilter}
+                  onChange={(e) => setTeamFilter(e.target.value)}
+                  className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none"
+                >
+                  <option value="ALL">كل الفرق</option>
+                  {teams.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name} (Group {t.group})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-3">
+                {filteredMatches.map((match) => {
+                  const homeTeam = getTeam(match.homeId);
+                  const awayTeam = getTeam(match.awayId);
+                  const isEditing = editingMatchId === match.id && isAdmin;
+                  const matchScorers = Array.isArray(match.scorers) ? match.scorers : [];
+                  const homeScorers = matchScorers.filter(
+                    (s) => s.teamId === match.homeId
+                  );
+                  const awayScorers = matchScorers.filter(
+                    (s) => s.teamId === match.awayId
+                  );
+
+                  return (
+                    <div
+                      key={match.id}
+                      className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4 shadow-sm transition hover:border-slate-300"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5 text-xs text-slate-500">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-bold text-slate-700">
+                            مباراة #{match.id}
+                          </span>
+                          <span className="font-semibold text-blue-700">{match.stage}</span>
+                          <span>•</span>
+                          <span>{match.date}</span>
+                          <span>•</span>
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5" />
+                            {match.time}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          {match.status === "live" && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700">
+                              <span className="h-2 w-2 animate-pulse rounded-full bg-rose-600" />
+                              مباشر الآن
+                            </span>
+                          )}
+                          {match.status === "finished" && (
+                            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                              انتهت
+                            </span>
+                          )}
+                          {match.status === "upcoming" && (
+                            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
+                              لم تبدأ
+                            </span>
+                          )}
+
+                          {isAdmin && !isEditing && (
+                            <button
+                              onClick={() => startEditMatch(match)}
+                              className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100"
+                            >
+                              <Edit3 className="h-3.5 w-3.5" />
+                              <span>تعديل النتيجة والهدافين</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {!isEditing ? (
+                        <>
+                          <div className="mt-3 flex flex-col items-center justify-between gap-4 sm:flex-row">
+                            <div className="flex w-full items-center justify-between sm:w-2/5 sm:justify-start">
+                              {renderTeamBadge(homeTeam, match.homeLabel || "سيُحدد")}
+                              {(match.homeYellow > 0 || match.homeRed > 0) && (
+                                <div className="flex items-center gap-1 text-xs">
+                                  {match.homeYellow > 0 && (
+                                    <span className="rounded bg-amber-300 px-1.5 py-0.5 font-bold text-slate-900">
+                                      {match.homeYellow}🟨
+                                    </span>
+                                  )}
+                                  {match.homeRed > 0 && (
+                                    <span className="rounded bg-rose-600 px-1.5 py-0.5 font-bold text-white">
+                                      {match.homeRed}🟥
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="flex items-center justify-center gap-3 rounded-xl bg-slate-900 px-5 py-2 text-lg font-extrabold text-white">
+                              <span>{match.homeScore ?? "-"}</span>
+                              <span className="text-slate-400">:</span>
+                              <span>{match.awayScore ?? "-"}</span>
+                            </div>
+
+                            <div className="flex w-full items-center justify-between sm:w-2/5 sm:justify-end">
+                              {(match.awayYellow > 0 || match.awayRed > 0) && (
+                                <div className="mr-2 flex items-center gap-1 text-xs">
+                                  {match.awayYellow > 0 && (
+                                    <span className="rounded bg-amber-300 px-1.5 py-0.5 font-bold text-slate-900">
+                                      {match.awayYellow}🟨
+                                    </span>
+                                  )}
+                                  {match.awayRed > 0 && (
+                                    <span className="rounded bg-rose-600 px-1.5 py-0.5 font-bold text-white">
+                                      {match.awayRed}🟥
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                              {renderTeamBadge(awayTeam, match.awayLabel || "سيُحدد")}
+                            </div>
+                          </div>
+
+                          {(matchScorers.length > 0 || match.motmPoster) && (
+                            <div className="mt-3 flex flex-col gap-2.5 border-t border-slate-100 pt-2.5 text-xs sm:flex-row sm:items-center sm:justify-between">
+                              <div className="flex flex-1 flex-wrap items-center gap-2">
+                                {homeScorers.map((sc) => (
+                                  <span
+                                    key={sc.id}
+                                    className="rounded-md bg-blue-50 px-2 py-0.5 font-semibold text-blue-800 border border-blue-100"
+                                  >
+                                    ⚽ {sc.playerName} ({homeTeam?.name})
+                                  </span>
+                                ))}
+                                {awayScorers.map((sc) => (
+                                  <span
+                                    key={sc.id}
+                                    className="rounded-md bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800 border border-emerald-100"
+                                  >
+                                    ⚽ {sc.playerName} ({awayTeam?.name})
+                                  </span>
+                                ))}
+                              </div>
+
+                              {match.motmPoster && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPreviewPosterModal({
+                                      title: `رجل المباراة • مباراة #${match.id}`,
+                                      subtitle: `${homeTeam?.name || match.homeLabel} vs ${
+                                        awayTeam?.name || match.awayLabel
+                                      }`,
+                                      poster: match.motmPoster,
+                                    })
+                                  }
+                                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-2.5 py-1.5 font-extrabold text-amber-900 transition hover:bg-amber-100"
+                                >
+                                  <img
+                                    src={match.motmPoster}
+                                    alt="رجل المباراة"
+                                    className="h-7 w-7 rounded-md object-cover border border-amber-300"
+                                  />
+                                  <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                                  <span>بوستر رجل المباراة</span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <div className="mt-4 space-y-4 rounded-xl bg-slate-50 p-4 border border-slate-200">
+                          {match.group === "KO" && (
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                              <div>
+                                <label className="mb-1 block text-xs font-bold text-slate-700">
+                                  الطرف الأول ({match.homeLabel})
+                                </label>
+                                <select
+                                  value={matchDraft.homeId}
+                                  onChange={(e) =>
+                                    setMatchDraft({ ...matchDraft, homeId: e.target.value })
+                                  }
+                                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                                >
+                                  <option value="">غير محدد بعد</option>
+                                  {teams.map((t) => (
+                                    <option key={t.id} value={t.id}>
+                                      {t.name}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                              <div>
+                                <label className="mb-1 block text-xs font-bold text-slate-700">
+                                  الطرف الثاني ({match.awayLabel})
+                                </label>
+                                <select
+                                  value={matchDraft.awayId}
+                                  onChange={(e) =>
+                                    setMatchDraft({ ...matchDraft, awayId: e.target.value })
+                                  }
+                                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                                >
+                                  <option value="">غير محدد بعد</option>
+                                  {teams.map((t) => (
+                                    <option key={t.id} value={t.id}>
+                                      {t.name}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                            <div>
+                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                                أهداف {homeTeam?.name || "الطرف 1"}
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={matchDraft.homeScore}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, homeScore: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-base font-bold"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                                أهداف {awayTeam?.name || "الطرف 2"}
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={matchDraft.awayScore}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, awayScore: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-base font-bold"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                                حالة المباراة
+                              </label>
+                              <select
+                                value={matchDraft.status}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, status: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold"
+                              >
+                                <option value="upcoming">لم تبدأ</option>
+                                <option value="live">مباشر الآن</option>
+                                <option value="finished">انتهت</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-xs font-bold text-slate-700">
+                                انسحاب سريع (3 - 0)
+                              </label>
+                              <div className="flex gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => applyWalkover("home")}
+                                  className="flex-1 rounded-lg bg-amber-100 px-2 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
+                                >
+                                  فوز الأول 3-0
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => applyWalkover("away")}
+                                  className="flex-1 rounded-lg bg-amber-100 px-2 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
+                                >
+                                  فوز الثاني 3-0
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                              <div>
+                                <div className="text-xs font-extrabold text-amber-950">
+                                  ⭐ رجل المباراة (بوستر الطالب)
+                                </div>
+                                <p className="text-[11px] text-amber-800">
+                                  ارفع صورة البوستر المصمم للطالب الحاصل على رجل المباراة
+                                </p>
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-2">
+                                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-400">
+                                  <ImageIcon className="h-3.5 w-3.5" />
+                                  <span>
+                                    {matchDraft.motmPoster
+                                      ? "تغيير بوستر رجل المباراة"
+                                      : "رفع بوستر رجل المباراة"}
+                                  </span>
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    className="hidden"
+                                    onChange={(e) =>
+                                      handleImageUpload(
+                                        e,
+                                        (imgData) =>
+                                          setMatchDraft({
+                                            ...matchDraft,
+                                            motmPoster: imgData,
+                                          }),
+                                        "تم إرفاق بوستر رجل المباراة"
+                                      )
+                                    }
+                                  />
+                                </label>
+
+                                {matchDraft.motmPoster && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setMatchDraft({ ...matchDraft, motmPoster: "" })
+                                    }
+                                    className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                    <span>إزالة البوستر</span>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+
+                            {matchDraft.motmPoster && (
+                              <div className="mt-3 flex items-center gap-3">
+                                <img
+                                  src={matchDraft.motmPoster}
+                                  alt="معاينة بوستر رجل المباراة"
+                                  onClick={() =>
+                                    setPreviewPosterModal({
+                                      title: `رجل المباراة • مباراة #${match.id}`,
+                                      subtitle: `${homeTeam?.name || match.homeLabel} vs ${
+                                        awayTeam?.name || match.awayLabel
+                                      }`,
+                                      poster: matchDraft.motmPoster,
+                                    })
+                                  }
+                                  className="h-24 w-20 cursor-pointer rounded-xl border border-amber-300 object-cover shadow-sm"
+                                />
+                                <span className="text-xs font-semibold text-amber-900">
+                                  اضغط على الصورة لمعاينتها بحجم كامل
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="rounded-xl border border-slate-200 bg-white p-3.5 space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs font-extrabold text-slate-800">
+                                ⚽ مسجّلو الأهداف في المباراة
+                              </span>
+                              <span className="text-[11px] text-slate-500">
+                                إضافة هدف تزود نتيجة الفريق تلقائياً (+1)
+                              </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                              <select
+                                value={scorerTeamId}
+                                onChange={(e) => {
+                                  const tid = e.target.value;
+                                  setScorerTeamId(tid);
+                                  const firstP = cleanPlayerName(
+                                    getTeam(tid)?.players?.[0] || ""
+                                  );
+                                  setScorerPlayerName(firstP);
+                                }}
+                                className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800"
+                              >
+                                <option value="">اختر الفريق</option>
+                                {activeDraftTeams.map((t) => (
+                                  <option key={t.id} value={t.id}>
+                                    {t.name}
+                                  </option>
+                                ))}
+                              </select>
+
+                              <select
+                                value={scorerPlayerName}
+                                onChange={(e) => setScorerPlayerName(e.target.value)}
+                                className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800"
+                              >
+                                <option value="">اختر اللاعب</option>
+                                {(getTeam(scorerTeamId)?.players || []).map((pl, i) => {
+                                  const clean = cleanPlayerName(pl);
+                                  return (
+                                    <option key={i} value={clean}>
+                                      {clean}
+                                    </option>
+                                  );
+                                })}
+                              </select>
+
+                              <button
+                                type="button"
+                                onClick={() => handleAddScorer(true)}
+                                className="inline-flex items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                              >
+                                <Plus className="h-3.5 w-3.5" />
+                                <span>إضافة هدف</span>
+                              </button>
+                            </div>
+
+                            {(matchDraft.scorers || []).length > 0 && (
+                              <div className="flex flex-wrap gap-2 pt-1">
+                                {(matchDraft.scorers || []).map((sc) => {
+                                  const tObj = getTeam(sc.teamId);
+                                  return (
+                                    <span
+                                      key={sc.id}
+                                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800 border border-slate-200"
+                                    >
+                                      <span>⚽ {sc.playerName}</span>
+                                      <span className="text-[11px] text-slate-500">
+                                        ({tObj?.name || sc.teamId})
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleRemoveScorer(sc.id, true)}
+                                        className="text-rose-600 hover:text-rose-800"
+                                        title="حذف الهدف"
+                                      >
+                                        <Trash2 className="h-3.5 w-3.5" />
+                                      </button>
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                            <div>
+                              <label className="mb-1 block text-xs text-slate-600">
+                                صفراء (الطرف 1)
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={matchDraft.homeYellow}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, homeYellow: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-xs text-slate-600">
+                                حمراء (الطرف 1)
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={matchDraft.homeRed}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, homeRed: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-xs text-slate-600">
+                                صفراء (الطرف 2)
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={matchDraft.awayYellow}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, awayYellow: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-xs text-slate-600">
+                                حمراء (الطرف 2)
+                              </label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={matchDraft.awayRed}
+                                onChange={(e) =>
+                                  setMatchDraft({ ...matchDraft, awayRed: e.target.value })
+                                }
+                                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="mb-1 block text-xs text-slate-600">
+                              ملاحظة المباراة (اختياري)
+                            </label>
+                            <input
+                              type="text"
+                              value={matchDraft.note}
+                              onChange={(e) =>
+                                setMatchDraft({ ...matchDraft, note: e.target.value })
+                              }
+                              placeholder="مثال: ركلات ترجيح / انسحاب / إيقاف..."
+                              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+                            />
+                          </div>
+
+                          <div className="flex justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingMatchId(null);
+                                setMatchDraft(null);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                              <span>إلغاء</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => saveMatchEdit(match.id)}
+                              className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                            >
+                              <Check className="h-3.5 w-3.5" />
+                              <span>حفظ النتيجة</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {match.note && (
+                        <div className="mt-2.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 border border-amber-200/70">
+                          {match.note}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {activeTab === "standings" && (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              {[
+                { code: "A", title: "المجموعة الأولى (Group A)" },
+                { code: "B", title: "المجموعة الثانية (Group B)" },
+              ].map((grp) => (
+                <div
+                  key={grp.code}
+                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm shadow-sm"
+                >
+                  <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 flex items-center justify-between">
+                    <h2 className="font-extrabold text-slate-900">{grp.title}</h2>
+                    <span className="text-xs font-semibold text-emerald-700">
+                      يتأهل الأول والثاني لنصف النهائي
+                    </span>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-right text-xs sm:text-sm">
+                      <thead className="bg-slate-100/80 text-slate-600">
+                        <tr>
+                          <th className="px-3 py-2.5 font-bold">#</th>
+                          <th className="px-3 py-2.5 font-bold">الفريق</th>
+                          <th className="px-2 py-2.5 text-center font-bold">لعب</th>
+                          <th className="px-2 py-2.5 text-center font-bold">فوز</th>
+                          <th className="px-2 py-2.5 text-center font-bold">تعادل</th>
+                          <th className="px-2 py-2.5 text-center font-bold">خسارة</th>
+                          <th className="px-2 py-2.5 text-center font-bold">له:عليه</th>
+                          <th className="px-2 py-2.5 text-center font-bold">فارق</th>
+                          <th className="px-3 py-2.5 text-center font-extrabold text-blue-700">
+                            نقاط
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {standings[grp.code].map((row, idx) => (
+                          <tr
+                            key={row.team.id}
+                            className={idx < 2 ? "bg-emerald-50/40" : ""}
+                          >
+                            <td className="px-3 py-2.5 font-bold">
+                              <span
+                                className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
+                                  idx < 2
+                                    ? "bg-emerald-600 text-white"
+                                    : "bg-slate-100 text-slate-700"
+                                }`}
+                              >
+                                {idx + 1}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5">
+                              {renderTeamBadge(row.team)}
+                            </td>
+                            <td className="px-2 py-2.5 text-center font-semibold">
+                              {row.played}
+                            </td>
+                            <td className="px-2 py-2.5 text-center text-emerald-700 font-bold">
+                              {row.won}
+                            </td>
+                            <td className="px-2 py-2.5 text-center text-slate-600">
+                              {row.drawn}
+                            </td>
+                            <td className="px-2 py-2.5 text-center text-rose-600">
+                              {row.lost}
+                            </td>
+                            <td className="px-2 py-2.5 text-center text-slate-700">
+                              {row.gf}:{row.ga}
+                            </td>
+                            <td className="px-2 py-2.5 text-center font-bold">
+                              {row.gd > 0 ? `+${row.gd}` : row.gd}
+                            </td>
+                            <td className="px-3 py-2.5 text-center text-base font-extrabold text-blue-700">
+                              {row.points}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {activeTab === "scorers" && (
+            <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm shadow-sm overflow-hidden">
+              <div className="border-b border-slate-200 bg-slate-50 px-5 py-3.5 flex items-center justify-between">
+                <h2 className="font-extrabold text-slate-900">
+                  جدول هدافي البطولة
+                </h2>
+                <span className="text-xs font-semibold text-slate-500">
+                  يُحدّث تلقائياً عند تسجيل الأهداف في المباريات
+                </span>
+              </div>
+
+              {topScorers.length === 0 ? (
+                <div className="p-8 text-center text-sm text-slate-500">
+                  لم يتم تسجيل أهداف للاعبين حتى الآن. عند تعديل أي مباراة وإضافة مسجّلي الأهداف سيظهر الترتيب هنا مباشرة.
+                </div>
+              ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-right text-xs sm:text-sm">
                     <thead className="bg-slate-100/80 text-slate-600">
                       <tr>
-                        <th className="px-3 py-2.5 font-bold">#</th>
-                        <th className="px-3 py-2.5 font-bold">الفريق</th>
-                        <th className="px-2 py-2.5 text-center font-bold">لعب</th>
-                        <th className="px-2 py-2.5 text-center font-bold">فوز</th>
-                        <th className="px-2 py-2.5 text-center font-bold">تعادل</th>
-                        <th className="px-2 py-2.5 text-center font-bold">خسارة</th>
-                        <th className="px-2 py-2.5 text-center font-bold">له:عليه</th>
-                        <th className="px-2 py-2.5 text-center font-bold">فارق</th>
-                        <th className="px-3 py-2.5 text-center font-extrabold text-blue-700">
-                          نقاط
+                        <th className="px-4 py-2.5 font-bold">#</th>
+                        <th className="px-4 py-2.5 font-bold">اللاعب</th>
+                        <th className="px-4 py-2.5 font-bold">الفريق</th>
+                        <th className="px-4 py-2.5 text-center font-extrabold text-blue-700">
+                          الأهداف
                         </th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {standings[grp.code].map((row, idx) => (
-                        <tr
-                          key={row.team.id}
-                          className={idx < 2 ? "bg-emerald-50/40" : ""}
-                        >
-                          <td className="px-3 py-2.5 font-bold">
-                            <span
-                              className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
-                                idx < 2
-                                  ? "bg-emerald-600 text-white"
-                                  : "bg-slate-100 text-slate-700"
-                              }`}
-                            >
-                              {idx + 1}
+                      {topScorers.map((sc, idx) => (
+                        <tr key={sc.key} className={idx === 0 ? "bg-amber-50/50" : ""}>
+                          <td className="px-4 py-3 font-bold text-slate-700">
+                            {idx + 1}
+                          </td>
+                          <td className="px-4 py-3 font-bold text-slate-900">
+                            {sc.playerName}
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className="inline-flex items-center gap-2">
+                              <span
+                                className="h-3 w-3 rounded-full"
+                                style={{ backgroundColor: sc.teamColor }}
+                              />
+                              <span className="font-semibold text-slate-700">
+                                {sc.teamName}
+                              </span>
                             </span>
                           </td>
-                          <td className="px-3 py-2.5">
-                            {renderTeamBadge(row.team)}
-                          </td>
-                          <td className="px-2 py-2.5 text-center font-semibold">
-                            {row.played}
-                          </td>
-                          <td className="px-2 py-2.5 text-center text-emerald-700 font-bold">
-                            {row.won}
-                          </td>
-                          <td className="px-2 py-2.5 text-center text-slate-600">
-                            {row.drawn}
-                          </td>
-                          <td className="px-2 py-2.5 text-center text-rose-600">
-                            {row.lost}
-                          </td>
-                          <td className="px-2 py-2.5 text-center text-slate-700">
-                            {row.gf}:{row.ga}
-                          </td>
-                          <td className="px-2 py-2.5 text-center font-bold">
-                            {row.gd > 0 ? `+${row.gd}` : row.gd}
-                          </td>
-                          <td className="px-3 py-2.5 text-center text-base font-extrabold text-blue-700">
-                            {row.points}
+                          <td className="px-4 py-3 text-center">
+                            <span className="inline-flex items-center justify-center rounded-full bg-blue-600 px-3 py-0.5 text-xs font-extrabold text-white">
+                              {sc.goals} ⚽
+                            </span>
                           </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {activeTab === "scorers" && (
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-            <div className="border-b border-slate-200 bg-slate-50 px-5 py-3.5 flex items-center justify-between">
-              <h2 className="font-extrabold text-slate-900">
-                جدول هدافي البطولة
-              </h2>
-              <span className="text-xs font-semibold text-slate-500">
-                يُحدّث تلقائياً عند تسجيل الأهداف في المباريات
-              </span>
+              )}
             </div>
+          )}
 
-            {topScorers.length === 0 ? (
-              <div className="p-8 text-center text-sm text-slate-500">
-                لم يتم تسجيل أهداف للاعبين حتى الآن. عند تعديل أي مباراة وإضافة مسجّلي الأهداف سيظهر الترتيب هنا مباشرة.
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-right text-xs sm:text-sm">
-                  <thead className="bg-slate-100/80 text-slate-600">
-                    <tr>
-                      <th className="px-4 py-2.5 font-bold">#</th>
-                      <th className="px-4 py-2.5 font-bold">اللاعب</th>
-                      <th className="px-4 py-2.5 font-bold">الفريق</th>
-                      <th className="px-4 py-2.5 text-center font-extrabold text-blue-700">
-                        الأهداف
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {topScorers.map((sc, idx) => (
-                      <tr key={sc.key} className={idx === 0 ? "bg-amber-50/50" : ""}>
-                        <td className="px-4 py-3 font-bold text-slate-700">
-                          {idx + 1}
-                        </td>
-                        <td className="px-4 py-3 font-bold text-slate-900">
-                          {sc.playerName}
-                        </td>
-                        <td className="px-4 py-3">
-                          <span className="inline-flex items-center gap-2">
-                            <span
-                              className="h-3 w-3 rounded-full"
-                              style={{ backgroundColor: sc.teamColor }}
-                            />
-                            <span className="font-semibold text-slate-700">
-                              {sc.teamName}
-                            </span>
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-center">
-                          <span className="inline-flex items-center justify-center rounded-full bg-blue-600 px-3 py-0.5 text-xs font-extrabold text-white">
-                            {sc.goals} ⚽
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === "teams" && (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {teams.map((team) => {
-              const teamScorers = topScorers.filter((s) => s.teamId === team.id);
-              return (
-                <div
-                  key={team.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                >
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                    {renderTeamBadge(team)}
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
-                      Group {team.group}
-                    </span>
+          {activeTab === "teams" && (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {teams.map((team) => {
+                const teamScorers = topScorers.filter((s) => s.teamId === team.id);
+                return (
+                  <div
+                    key={team.id}
+                    className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                      {renderTeamBadge(team)}
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
+                        Group {team.group}
+                      </span>
+                    </div>
+                    <ul className="mt-3 space-y-1.5 text-xs text-slate-700">
+                      {team.players.map((p, i) => {
+                        const clean = cleanPlayerName(p);
+                        const playerGoals =
+                          teamScorers.find((ts) => ts.playerName === clean)?.goals || 0;
+                        return (
+                          <li
+                            key={i}
+                            className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5"
+                          >
+                            <span>{p}</span>
+                            {playerGoals > 0 ? (
+                              <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
+                                {playerGoals} ⚽
+                              </span>
+                            ) : (
+                              <span className="text-slate-400">#{i + 1}</span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
-                  <ul className="mt-3 space-y-1.5 text-xs text-slate-700">
-                    {team.players.map((p, i) => {
-                      const clean = cleanPlayerName(p);
-                      const playerGoals =
-                        teamScorers.find((ts) => ts.playerName === clean)?.goals || 0;
-                      return (
-                        <li
-                          key={i}
-                          className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5"
-                        >
-                          <span>{p}</span>
-                          {playerGoals > 0 ? (
-                            <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-                              {playerGoals} ⚽
-                            </span>
-                          ) : (
-                            <span className="text-slate-400">#{i + 1}</span>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </div>
+          )}
 
-        {activeTab === "admin" && isAdmin && (
-          <div className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-extrabold text-slate-900">
-                شعار البطولة والمزامنة والنسخ الاحتياطي
-              </h2>
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100">
-                  <ImageIcon className="h-4 w-4 text-blue-600" />
-                  <span>رفع شعار البطولة / المدرسة</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) =>
-                      handleImageUpload(e, (imgData) => {
-                        setLeagueLogo(imgData);
-                        syncToCloud(teams, matches, imgData);
-                      })
-                    }
-                  />
-                </label>
+          {activeTab === "admin" && isAdmin && (
+            <div className="space-y-6">
+              <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-5 shadow-sm">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  شعار البطولة والمزامنة والنسخ الاحتياطي
+                </h2>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100">
+                    <ImageIcon className="h-4 w-4 text-blue-600" />
+                    <span>رفع شعار البطولة / المدرسة</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleImageUpload(e, (imgData) => {
+                          setLeagueLogo(imgData);
+                          syncToCloud(teams, matches, imgData);
+                        })
+                      }
+                    />
+                  </label>
 
-                {leagueLogo && (
+                  {leagueLogo && (
+                    <button
+                      onClick={() => {
+                        setLeagueLogo("");
+                        syncToCloud(teams, matches, "");
+                      }}
+                      className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                    >
+                      إزالة الشعار
+                    </button>
+                  )}
+
                   <button
                     onClick={() => {
-                      setLeagueLogo("");
-                      syncToCloud(teams, matches, "");
+                      syncToCloud(teams, matches, leagueLogo);
+                      showToast("تمت مزامنة كل البيانات مع السحابة الآن");
                     }}
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
                   >
-                    إزالة الشعار
+                    <Cloud className="h-4 w-4" />
+                    <span>مزامنة فورية الآن</span>
                   </button>
-                )}
 
-                <button
-                  onClick={() => {
-                    syncToCloud(teams, matches, leagueLogo);
-                    showToast("تمت مزامنة كل البيانات مع السحابة الآن");
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
-                >
-                  <Cloud className="h-4 w-4" />
-                  <span>مزامنة فورية الآن</span>
-                </button>
-
-                <button
-                  onClick={exportBackup}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>تصدير نسخة احتياطية</span>
-                </button>
-
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
-                  <Upload className="h-4 w-4 text-emerald-600" />
-                  <span>استعادة نسخة احتياطية</span>
-                  <input
-                    type="file"
-                    accept="application/json"
-                    className="hidden"
-                    onChange={importBackup}
-                  />
-                </label>
-
-                <button
-                  onClick={resetAllData}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                  <span>إعادة ضبط الكل</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-extrabold text-slate-900">
-                تعديل أسماء وشعارات وألوان الفرق
-              </h2>
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {teams.map((team) => (
-                  <div
-                    key={team.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3"
+                  <button
+                    onClick={exportBackup}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
                   >
-                    <div className="flex items-center gap-2.5 flex-1 min-w-[180px]">
-                      {team.logo ? (
-                        <img
-                          src={team.logo}
-                          alt={team.name}
-                          className="h-10 w-10 rounded-full object-cover border border-slate-200"
-                        />
-                      ) : (
-                        <span
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                          style={{ backgroundColor: team.color }}
-                        >
-                          {team.id}
-                        </span>
-                      )}
-                      <input
-                        type="text"
-                        value={team.name}
-                        onChange={(e) => {
-                          const updated = teams.map((t) =>
-                            t.id === team.id ? { ...t, name: e.target.value } : t
-                          );
-                          setTeams(updated);
-                          syncToCloud(updated, matches, leagueLogo);
-                        }}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold"
-                      />
-                    </div>
+                    <Download className="h-4 w-4" />
+                    <span>تصدير نسخة احتياطية</span>
+                  </button>
 
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="color"
-                        value={team.color}
-                        onChange={(e) => {
-                          const updated = teams.map((t) =>
-                            t.id === team.id ? { ...t, color: e.target.value } : t
-                          );
-                          setTeams(updated);
-                          syncToCloud(updated, matches, leagueLogo);
-                        }}
-                        className="h-8 w-8 cursor-pointer rounded border border-slate-300 bg-white"
-                        title="لون الفريق"
-                      />
-                      <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">
-                        لوجو
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                    <Upload className="h-4 w-4 text-emerald-600" />
+                    <span>استعادة نسخة احتياطية</span>
+                    <input
+                      type="file"
+                      accept="application/json"
+                      className="hidden"
+                      onChange={importBackup}
+                    />
+                  </label>
+
+                  <button
+                    onClick={resetAllData}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                    <span>إعادة ضبط الكل</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-5 shadow-sm">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  تعديل أسماء وشعارات وألوان الفرق
+                </h2>
+                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {teams.map((team) => (
+                    <div
+                      key={team.id}
+                      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3"
+                    >
+                      <div className="flex items-center gap-2.5 flex-1 min-w-[180px]">
+                        {team.logo ? (
+                          <img
+                            src={team.logo}
+                            alt={team.name}
+                            className="h-10 w-10 rounded-full object-cover border border-slate-200"
+                          />
+                        ) : (
+                          <span
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                            style={{ backgroundColor: team.color }}
+                          >
+                            {team.id}
+                          </span>
+                        )}
                         <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
+                          type="text"
+                          value={team.name}
+                          onChange={(e) => {
+                            const updated = teams.map((t) =>
+                              t.id === team.id ? { ...t, name: e.target.value } : t
+                            );
+                            setTeams(updated);
+                            syncToCloud(updated, matches, leagueLogo);
+                          }}
+                          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          value={team.color}
+                          onChange={(e) => {
+                            const updated = teams.map((t) =>
+                              t.id === team.id ? { ...t, color: e.target.value } : t
+                            );
+                            setTeams(updated);
+                            syncToCloud(updated, matches, leagueLogo);
+                          }}
+                          className="h-8 w-8 cursor-pointer rounded border border-slate-300 bg-white"
+                          title="لون الفريق"
+                        />
+                        <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                          لوجو
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleImageUpload(e, (imgData) => {
+                                const updated = teams.map((t) =>
+                                  t.id === team.id ? { ...t, logo: imgData } : t
+                                );
+                                setTeams(updated);
+                                syncToCloud(updated, matches, leagueLogo);
+                              })
+                            }
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-5 shadow-sm">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  تعديل قوائم لاعبي الفرق
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  عدّل اسم أي لاعب، أضف لاعباً جديداً، أو احذف لاعباً — يتم الحفظ والمزامنة تلقائياً.
+                </p>
+
+                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {teams.map((team) => (
+                    <div
+                      key={team.id}
+                      className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2.5"
+                    >
+                      <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
+                        <span className="font-extrabold text-sm text-slate-900">
+                          {team.name} (Group {team.group})
+                        </span>
+                        <span className="text-xs font-semibold text-slate-500">
+                          {team.players.length} لاعبين
+                        </span>
+                      </div>
+
+                      <div className="space-y-2">
+                        {team.players.map((playerName, pIdx) => (
+                          <div key={pIdx} className="flex items-center gap-1.5">
+                            <span className="w-6 text-center text-xs font-bold text-slate-400">
+                              {pIdx + 1}
+                            </span>
+                            <input
+                              type="text"
+                              value={playerName}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                const updated = teams.map((t) => {
+                                  if (t.id !== team.id) return t;
+                                  const nextPlayers = [...t.players];
+                                  nextPlayers[pIdx] = val;
+                                  return { ...t, players: nextPlayers };
+                                });
+                                setTeams(updated);
+                                syncToCloud(updated, matches, leagueLogo);
+                              }}
+                              className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = teams.map((t) => {
+                                  if (t.id !== team.id) return t;
+                                  return {
+                                    ...t,
+                                    players: t.players.filter((_, idx) => idx !== pIdx),
+                                  };
+                                });
+                                setTeams(updated);
+                                syncToCloud(updated, matches, leagueLogo);
+                                showToast("تم حذف اللاعب");
+                              }}
+                              className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50"
+                              title="حذف اللاعب"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2 pt-1">
+                        <input
+                          type="text"
+                          value={newPlayerDrafts[team.id] || ""}
                           onChange={(e) =>
-                            handleImageUpload(e, (imgData) => {
-                              const updated = teams.map((t) =>
-                                t.id === team.id ? { ...t, logo: imgData } : t
-                              );
-                              setTeams(updated);
-                              syncToCloud(updated, matches, leagueLogo);
+                            setNewPlayerDrafts({
+                              ...newPlayerDrafts,
+                              [team.id]: e.target.value,
                             })
                           }
+                          placeholder="اسم لاعب جديد..."
+                          className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
                         />
-                      </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nameToAdd = (newPlayerDrafts[team.id] || "").trim();
+                            if (!nameToAdd) return;
+                            const updated = teams.map((t) =>
+                              t.id === team.id
+                                ? { ...t, players: [...t.players, nameToAdd] }
+                                : t
+                            );
+                            setTeams(updated);
+                            syncToCloud(updated, matches, leagueLogo);
+                            setNewPlayerDrafts({ ...newPlayerDrafts, [team.id]: "" });
+                            showToast("تمت إضافة اللاعب للفريق");
+                          }}
+                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>إضافة</span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-extrabold text-slate-900">
-                تعديل قوائم لاعبي الفرق
-              </h2>
-              <p className="mt-1 text-xs text-slate-500">
-                عدّل اسم أي لاعب، أضف لاعباً جديداً، أو احذف لاعباً — يتم الحفظ والمزامنة تلقائياً.
-              </p>
-
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {teams.map((team) => (
-                  <div
-                    key={team.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5"
+              <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-5 shadow-sm">
+                <h2 className="text-base font-extrabold text-slate-900">
+                  بيانات دخول المشرف
+                </h2>
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <input
+                    type="email"
+                    value={newEmail}
+                    onChange={(e) => setNewEmail(e.target.value)}
+                    placeholder="البريد الإلكتروني"
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                  <input
+                    type="text"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="كلمة المرور"
+                    className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  />
+                  <button
+                    onClick={() => {
+                      setAdminCreds({
+                        email: newEmail.trim(),
+                        password: newPassword,
+                      });
+                      showToast("تم تحديث بيانات دخول المشرف");
+                    }}
+                    className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
                   >
-                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
-                      <span className="font-extrabold text-sm text-slate-900">
-                        {team.name} (Group {team.group})
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500">
-                        {team.players.length} لاعبين
-                      </span>
-                    </div>
-
-                    <div className="space-y-2">
-                      {team.players.map((playerName, pIdx) => (
-                        <div key={pIdx} className="flex items-center gap-1.5">
-                          <span className="w-6 text-center text-xs font-bold text-slate-400">
-                            {pIdx + 1}
-                          </span>
-                          <input
-                            type="text"
-                            value={playerName}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              const updated = teams.map((t) => {
-                                if (t.id !== team.id) return t;
-                                const nextPlayers = [...t.players];
-                                nextPlayers[pIdx] = val;
-                                return { ...t, players: nextPlayers };
-                              });
-                              setTeams(updated);
-                              syncToCloud(updated, matches, leagueLogo);
-                            }}
-                            className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const updated = teams.map((t) => {
-                                if (t.id !== team.id) return t;
-                                return {
-                                  ...t,
-                                  players: t.players.filter((_, idx) => idx !== pIdx),
-                                };
-                              });
-                              setTeams(updated);
-                              syncToCloud(updated, matches, leagueLogo);
-                              showToast("تم حذف اللاعب");
-                            }}
-                            className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50"
-                            title="حذف اللاعب"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 pt-1">
-                      <input
-                        type="text"
-                        value={newPlayerDrafts[team.id] || ""}
-                        onChange={(e) =>
-                          setNewPlayerDrafts({
-                            ...newPlayerDrafts,
-                            [team.id]: e.target.value,
-                          })
-                        }
-                        placeholder="اسم لاعب جديد..."
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const nameToAdd = (newPlayerDrafts[team.id] || "").trim();
-                          if (!nameToAdd) return;
-                          const updated = teams.map((t) =>
-                            t.id === team.id
-                              ? { ...t, players: [...t.players, nameToAdd] }
-                              : t
-                          );
-                          setTeams(updated);
-                          syncToCloud(updated, matches, leagueLogo);
-                          setNewPlayerDrafts({ ...newPlayerDrafts, [team.id]: "" });
-                          showToast("تمت إضافة اللاعب للفريق");
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                        <span>إضافة</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                    حفظ بيانات الدخول
+                  </button>
+                </div>
               </div>
             </div>
+          )}
+        </main>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-extrabold text-slate-900">
-                بيانات دخول المشرف
-              </h2>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <input
-                  type="email"
-                  value={newEmail}
-                  onChange={(e) => setNewEmail(e.target.value)}
-                  placeholder="البريد الإلكتروني"
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-                <input
-                  type="text"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="كلمة المرور"
-                  className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-                <button
-                  onClick={() => {
-                    setAdminCreds({
-                      email: newEmail.trim(),
-                      password: newPassword,
-                    });
-                    showToast("تم تحديث بيانات دخول المشرف");
-                  }}
-                  className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
-                >
-                  حفظ بيانات الدخول
-                </button>
+        {/* Footer */}
+        <footer
+          dir="ltr"
+          className="mt-8 border-t border-white/15 bg-slate-950/85 py-4 text-center backdrop-blur-md"
+        >
+          <p className="text-xs font-semibold tracking-wide text-slate-300">
+            © 2026 <span className="font-extrabold text-white">Omar Abdulrahman Gouda</span> • Innovo School League
+          </p>
+        </footer>
+      </div>
+
+      {previewPosterModal && (
+        <div
+          onClick={() => setPreviewPosterModal(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl border border-white/15 bg-slate-900 p-4 text-white shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <div>
+                <h3 className="text-sm font-extrabold text-amber-400">
+                  {previewPosterModal.title}
+                </h3>
+                <p className="text-xs text-slate-300">{previewPosterModal.subtitle}</p>
               </div>
+              <button
+                onClick={() => setPreviewPosterModal(null)}
+                className="rounded-lg p-1 text-slate-300 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="mt-3 flex justify-center">
+              <img
+                src={previewPosterModal.poster}
+                alt="بوستر رجل المباراة"
+                className="max-h-[75vh] w-auto rounded-xl object-contain"
+              />
             </div>
           </div>
-        )}
-      </main>
+        </div>
+      )}
 
       {showLoginModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4">
