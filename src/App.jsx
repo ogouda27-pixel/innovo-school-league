@@ -31,7 +31,8 @@ import {
 const FIREBASE_DB_URL =
   "https://innovo-school-league-default-rtdb.europe-west1.firebasedatabase.app";
 
-const POSTER_BG_URL = "/poster.jpg";
+const POSTER_BG_URL =
+  "https://raw.githubusercontent.com/ogouda27-pixel/innovo-school-league/main/poster.jpg";
 
 const INITIAL_ADMIN = {
   email: "admin@innovo.edu.eg",
@@ -894,7 +895,6 @@ export default function App() {
         backgroundAttachment: "fixed",
       }}
     >
-      {/* طبقة تعتيم وتدرج أزرق ملكي متناسقة مع ألوان بانر البطولة */}
       <div
         className="pointer-events-none fixed inset-0 backdrop-blur-[2px]"
         style={{
@@ -903,7 +903,6 @@ export default function App() {
         }}
       />
 
-      {/* علامة مائية خفيفة في زاوية الشاشة */}
       <div
         dir="ltr"
         className="pointer-events-none fixed bottom-2.5 right-3 z-30 select-none rounded-lg bg-slate-950/65 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-blue-100/80 backdrop-blur-xs border border-blue-400/20"
