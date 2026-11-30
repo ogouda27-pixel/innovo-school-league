@@ -39,7 +39,7 @@ const INITIAL_ADMIN = {
   password: "Innovo@2026",
 };
 
-const INITIAL_TEAMS = [
+const INITIAL_FOOTBALL_TEAMS = [
   {
     id: "T1",
     group: "A",
@@ -161,7 +161,7 @@ const INITIAL_TEAMS = [
   },
 ];
 
-const INITIAL_MATCHES = [
+const INITIAL_FOOTBALL_MATCHES = [
   { id: 1, stage: "Group A - الجولة 1", group: "A", date: "الخميس 26 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "T1", awayId: "T3", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
   { id: 2, stage: "Group A - الجولة 1", group: "A", date: "الأحد 29 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "T5", awayId: "T7", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
   { id: 3, stage: "Group B - الجولة 1", group: "B", date: "الثلاثاء 1 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "T2", awayId: "T4", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
@@ -180,57 +180,156 @@ const INITIAL_MATCHES = [
   { id: 16, stage: "المباراة النهائية", group: "KO", date: "الخميس 31 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "فائز نصف النهائي 1", awayLabel: "فائز نصف النهائي 2", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "" },
 ];
 
+const INITIAL_HANDBALL_TEAMS = [
+  {
+    id: "H1",
+    group: "MAIN",
+    name: "الفريق الأول",
+    color: "#1d4ed8",
+    logo: "",
+    captain: "جنى جمال محروس",
+    players: [
+      "جنى جمال محروس",
+      "سجود محسن فوزي",
+      "علياء علاء علي",
+      "رودينا ايمن خيري",
+      "ملك حسين حبشي",
+    ],
+  },
+  {
+    id: "H2",
+    group: "MAIN",
+    name: "الفريق الثاني",
+    color: "#be185d",
+    logo: "",
+    captain: "ريتاج هاني رمضان",
+    players: [
+      "ريتاج هاني رمضان",
+      "رنا خالد ابراهيم",
+      "مي احمد محمد",
+      "نور هاني ممدوح",
+      "رحمة محمد السيد",
+    ],
+  },
+  {
+    id: "H3",
+    group: "MAIN",
+    name: "الفريق الثالث",
+    color: "#047857",
+    logo: "",
+    captain: "رنا عبد الهادي نبيه",
+    players: [
+      "رنا عبد الهادي نبيه",
+      "جنى ياسر حسن",
+      "انجي رضا عطيه",
+      "جنات هاني ممدوح",
+      "فاطمة محمد أحمد",
+    ],
+  },
+  {
+    id: "H4",
+    group: "MAIN",
+    name: "الفريق الرابع",
+    color: "#b45309",
+    logo: "",
+    captain: "هنا محمد احمد",
+    players: [
+      "هنا محمد احمد",
+      "اسماء توبه محمد",
+      "سما محمد عبد المنعم",
+      "جنى سعيد محمد",
+      "ريتاج حسين عبد الفتاح",
+    ],
+  },
+];
+
+const INITIAL_HANDBALL_MATCHES = [
+  { id: 1, stage: "الجولة الأولى - الدور التمهيدي", group: "MAIN", date: "الاثنين 30 نوفمبر 2026", time: "10:30 - 10:55 ص", homeId: "H1", awayId: "H2", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "ضربة البداية • شوطان × 10 دقائق + 5 دقائق استراحة" },
+  { id: 2, stage: "الجولة الأولى - الدور التمهيدي", group: "MAIN", date: "الأربعاء 2 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "H3", awayId: "H4", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "استكمال الجولة الأولى" },
+  { id: 3, stage: "الجولة الثانية - الدور التمهيدي", group: "MAIN", date: "الاثنين 7 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "H1", awayId: "H3", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "الجولة الثانية" },
+  { id: 4, stage: "الجولة الثانية - الدور التمهيدي", group: "MAIN", date: "الأربعاء 9 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "H2", awayId: "H4", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "الجولة الثانية" },
+  { id: 5, stage: "الجولة الثالثة - الدور التمهيدي", group: "MAIN", date: "الاثنين 14 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "H1", awayId: "H4", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "الجولة الثالثة" },
+  { id: 6, stage: "الجولة الثالثة - الدور التمهيدي", group: "MAIN", date: "الأربعاء 16 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: "H2", awayId: "H3", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "ختام الدور التمهيدي وتحديد المراكز" },
+  { id: 7, stage: "مباراة تحديد المركزين الثالث والرابع", group: "KO", date: "الاثنين 28 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "ثالث الترتيب", awayLabel: "رابع الترتيب", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "في حال التعادل: رميات ترجيح (7 أمتار - 3 رميات ثم رمية برمية)" },
+  { id: 8, stage: "المباراة النهائية", group: "KO", date: "الخميس 31 ديسمبر 2026", time: "10:30 - 10:55 ص", homeId: null, awayId: null, homeLabel: "أول الترتيب", awayLabel: "ثاني الترتيب", homeScore: null, awayScore: null, status: "upcoming", homeYellow: 0, awayYellow: 0, homeRed: 0, awayRed: 0, scorers: [], motmPoster: "", note: "نهائي البطولة • في حال التعادل: رميات ترجيح (7 أمتار)" },
+];
+
+const DEFAULT_LEAGUES_DATA = {
+  football: {
+    teams: INITIAL_FOOTBALL_TEAMS,
+    matches: INITIAL_FOOTBALL_MATCHES,
+    leagueLogo: "",
+  },
+  handball: {
+    teams: INITIAL_HANDBALL_TEAMS,
+    matches: INITIAL_HANDBALL_MATCHES,
+    leagueLogo: "",
+  },
+};
+
 const cleanPlayerName = (name = "") => name.replace(/\s*\(C\)\s*$/i, "").trim();
 
 const isCloudConfigured = () =>
   FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
 
-const getMatchWinnerLoser = (match) => {
-  if (
-    !match ||
-    match.status !== "finished" ||
-    match.homeScore === null ||
-    match.awayScore === null ||
-    match.homeScore === "" ||
-    match.awayScore === "" ||
-    !match.homeId ||
-    !match.awayId
-  ) {
-    return { winnerId: null, loserId: null };
+const normalizeMatchItem = (m) => ({
+  ...m,
+  scorers: Array.isArray(m.scorers) ? m.scorers : [],
+  motmPoster: typeof m.motmPoster === "string" ? m.motmPoster : "",
+});
+
+const normalizeSportBundle = (raw, fallback) => ({
+  teams:
+    Array.isArray(raw?.teams) && raw.teams.length > 0 ? raw.teams : fallback.teams,
+  matches:
+    Array.isArray(raw?.matches) && raw.matches.length > 0
+      ? raw.matches.map(normalizeMatchItem)
+      : fallback.matches,
+  leagueLogo:
+    typeof raw?.leagueLogo === "string" ? raw.leagueLogo : fallback.leagueLogo,
+});
+
+const loadInitialLeagues = () => {
+  try {
+    const savedUnified = localStorage.getItem("innovo_2026_unified_leagues");
+    if (savedUnified) {
+      const parsed = JSON.parse(savedUnified);
+      return {
+        football: normalizeSportBundle(
+          parsed.football,
+          DEFAULT_LEAGUES_DATA.football
+        ),
+        handball: normalizeSportBundle(
+          parsed.handball,
+          DEFAULT_LEAGUES_DATA.handball
+        ),
+      };
+    }
+  } catch {}
+
+  try {
+    const legacyTeams = localStorage.getItem("innovo_2026_teams");
+    const legacyMatches = localStorage.getItem("innovo_2026_matches");
+    const legacyLogo = localStorage.getItem("innovo_2026_logo");
+    return {
+      football: {
+        teams: legacyTeams ? JSON.parse(legacyTeams) : INITIAL_FOOTBALL_TEAMS,
+        matches: legacyMatches
+          ? JSON.parse(legacyMatches).map(normalizeMatchItem)
+          : INITIAL_FOOTBALL_MATCHES,
+        leagueLogo: typeof legacyLogo === "string" ? legacyLogo : "",
+      },
+      handball: DEFAULT_LEAGUES_DATA.handball,
+    };
+  } catch {
+    return DEFAULT_LEAGUES_DATA;
   }
-  const hs = Number(match.homeScore);
-  const as = Number(match.awayScore);
-  if (hs > as) return { winnerId: match.homeId, loserId: match.awayId };
-  if (as > hs) return { winnerId: match.awayId, loserId: match.homeId };
-  return { winnerId: null, loserId: null };
 };
 
 export default function App() {
-  const [teams, setTeams] = useState(() => {
-    try {
-      const saved = localStorage.getItem("innovo_2026_teams");
-      return saved ? JSON.parse(saved) : INITIAL_TEAMS;
-    } catch {
-      return INITIAL_TEAMS;
-    }
-  });
+  const [activeSport, setActiveSport] = useState("football");
 
-  const [matches, setMatches] = useState(() => {
-    try {
-      const saved = localStorage.getItem("innovo_2026_matches");
-      return saved ? JSON.parse(saved) : INITIAL_MATCHES;
-    } catch {
-      return INITIAL_MATCHES;
-    }
-  });
-
-  const [leagueLogo, setLeagueLogo] = useState(() => {
-    try {
-      return localStorage.getItem("innovo_2026_logo") || "";
-    } catch {
-      return "";
-    }
-  });
+  const [leaguesData, setLeaguesData] = useState(loadInitialLeagues);
 
   const [adminCreds, setAdminCreds] = useState(() => {
     try {
@@ -264,34 +363,77 @@ export default function App() {
   const [newEmail, setNewEmail] = useState(adminCreds.email);
   const [newPassword, setNewPassword] = useState(adminCreds.password);
 
+  const currentBundle = leaguesData[activeSport] || DEFAULT_LEAGUES_DATA.football;
+  const teams = currentBundle.teams;
+  const matches = currentBundle.matches;
+  const leagueLogo = currentBundle.leagueLogo;
+
   const showToast = (msg) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(""), 3000);
   };
 
-  useEffect(() => {
-    try {
-      localStorage.setItem("innovo_2026_teams", JSON.stringify(teams));
-    } catch {}
-  }, [teams]);
+  const handleSwitchSport = (nextSport) => {
+    if (nextSport === activeSport) return;
+    setActiveSport(nextSport);
+    setGroupFilter("ALL");
+    setTeamFilter("ALL");
+    setEditingMatchId(null);
+    setMatchDraft(null);
+    if (activeTab === "knockout" && nextSport === "handball") {
+      setActiveTab("matches");
+    }
+  };
 
   useEffect(() => {
     try {
-      localStorage.setItem("innovo_2026_matches", JSON.stringify(matches));
+      localStorage.setItem(
+        "innovo_2026_unified_leagues",
+        JSON.stringify(leaguesData)
+      );
+      localStorage.setItem(
+        "innovo_2026_teams",
+        JSON.stringify(leaguesData.football.teams)
+      );
+      localStorage.setItem(
+        "innovo_2026_matches",
+        JSON.stringify(leaguesData.football.matches)
+      );
+      localStorage.setItem(
+        "innovo_2026_logo",
+        leaguesData.football.leagueLogo || ""
+      );
     } catch {}
-  }, [matches]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("innovo_2026_logo", leagueLogo);
-    } catch {}
-  }, [leagueLogo]);
+  }, [leaguesData]);
 
   useEffect(() => {
     try {
       localStorage.setItem("innovo_2026_admin", JSON.stringify(adminCreds));
     } catch {}
   }, [adminCreds]);
+
+  const syncToCloud = async (nextLeagues) => {
+    if (!isCloudConfigured()) return;
+    try {
+      await fetch(`${FIREBASE_DB_URL}/leagueData.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          teams: nextLeagues.football.teams,
+          matches: nextLeagues.football.matches,
+          leagueLogo: nextLeagues.football.leagueLogo || "",
+          leagues: {
+            football: nextLeagues.football,
+            handball: nextLeagues.handball,
+          },
+          updatedAt: Date.now(),
+        }),
+      });
+      setCloudStatus("connected");
+    } catch {
+      setCloudStatus("local");
+    }
+  };
 
   useEffect(() => {
     if (!isCloudConfigured()) return;
@@ -305,17 +447,18 @@ export default function App() {
         if (!active || !data) return;
 
         if (!isAdmin) {
-          if (Array.isArray(data.teams)) setTeams(data.teams);
-          if (Array.isArray(data.matches)) {
-            setMatches(
-              data.matches.map((m) => ({
-                ...m,
-                scorers: Array.isArray(m.scorers) ? m.scorers : [],
-                motmPoster: typeof m.motmPoster === "string" ? m.motmPoster : "",
-              }))
-            );
-          }
-          if (typeof data.leagueLogo === "string") setLeagueLogo(data.leagueLogo);
+          setLeaguesData((prev) => {
+            const fbRaw = data.leagues?.football || {
+              teams: data.teams,
+              matches: data.matches,
+              leagueLogo: data.leagueLogo,
+            };
+            const hbRaw = data.leagues?.handball || prev.handball;
+            return {
+              football: normalizeSportBundle(fbRaw, prev.football),
+              handball: normalizeSportBundle(hbRaw, prev.handball),
+            };
+          });
         }
         setCloudStatus("connected");
       } catch {
@@ -331,23 +474,23 @@ export default function App() {
     };
   }, [isAdmin]);
 
-  const syncToCloud = async (nextTeams, nextMatches, nextLogo) => {
-    if (!isCloudConfigured()) return;
-    try {
-      await fetch(`${FIREBASE_DB_URL}/leagueData.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          teams: nextTeams,
-          matches: nextMatches,
-          leagueLogo: nextLogo,
-          updatedAt: Date.now(),
-        }),
-      });
-      setCloudStatus("connected");
-    } catch {
-      setCloudStatus("local");
-    }
+  const updateSportData = (sportKey, updater, shouldSync = true) => {
+    setLeaguesData((prev) => {
+      const current = prev[sportKey] || DEFAULT_LEAGUES_DATA[sportKey];
+      const patched =
+        typeof updater === "function" ? updater(current) : { ...current, ...updater };
+      const nextAll = {
+        ...prev,
+        [sportKey]: {
+          ...current,
+          ...patched,
+        },
+      };
+      if (shouldSync) {
+        syncToCloud(nextAll);
+      }
+      return nextAll;
+    });
   };
 
   const handleLogin = (e) => {
@@ -394,11 +537,9 @@ export default function App() {
   const getTeam = (id) => teams.find((t) => t.id === id);
 
   const standings = useMemo(() => {
-    const calcGroup = (groupCode) => {
-      const groupTeams = teams.filter((t) => t.group === groupCode);
-      const groupMatches = matches.filter(
+    const buildRows = (poolTeams, poolMatches) => {
+      const finishedPool = poolMatches.filter(
         (m) =>
-          m.group === groupCode &&
           m.status === "finished" &&
           m.homeScore !== null &&
           m.awayScore !== null &&
@@ -406,7 +547,7 @@ export default function App() {
           m.awayScore !== ""
       );
 
-      const table = groupTeams.map((team) => ({
+      const table = poolTeams.map((team) => ({
         team,
         played: 0,
         won: 0,
@@ -423,7 +564,7 @@ export default function App() {
 
       const mapById = Object.fromEntries(table.map((row) => [row.team.id, row]));
 
-      for (const m of groupMatches) {
+      for (const m of finishedPool) {
         const h = mapById[m.homeId];
         const a = mapById[m.awayId];
         if (!h || !a) continue;
@@ -470,7 +611,7 @@ export default function App() {
           p2 = 0,
           gd1 = 0,
           gd2 = 0;
-        for (const m of groupMatches) {
+        for (const m of finishedPool) {
           if (
             (m.homeId === id1 && m.awayId === id2) ||
             (m.homeId === id2 && m.awayId === id1)
@@ -499,21 +640,72 @@ export default function App() {
         if (h2h.gd2 !== h2h.gd1) return h2h.gd2 - h2h.gd1;
         if (y.gd !== x.gd) return y.gd - x.gd;
         if (y.gf !== x.gf) return y.gf - x.gf;
-        if (x.fairPlayScore !== y.fairPlayScore)
+        if (activeSport === "football" && x.fairPlayScore !== y.fairPlayScore) {
           return x.fairPlayScore - y.fairPlayScore;
+        }
         return x.team.name.localeCompare(y.team.name, "ar");
       });
 
       return table;
     };
 
+    if (activeSport === "handball") {
+      return {
+        MAIN: buildRows(
+          teams,
+          matches.filter((m) => m.group === "MAIN")
+        ),
+        A: [],
+        B: [],
+      };
+    }
+
     return {
-      A: calcGroup("A"),
-      B: calcGroup("B"),
+      MAIN: [],
+      A: buildRows(
+        teams.filter((t) => t.group === "A"),
+        matches.filter((m) => m.group === "A")
+      ),
+      B: buildRows(
+        teams.filter((t) => t.group === "B"),
+        matches.filter((m) => m.group === "B")
+      ),
     };
-  }, [teams, matches]);
+  }, [activeSport, teams, matches]);
 
   const resolvedMatches = useMemo(() => {
+    if (activeSport === "handball") {
+      const prelimFinished =
+        matches.filter((m) => m.group === "MAIN").length > 0 &&
+        matches
+          .filter((m) => m.group === "MAIN")
+          .every((m) => m.status === "finished") &&
+        standings.MAIN.length >= 4;
+
+      const firstId = prelimFinished ? standings.MAIN[0]?.team?.id || null : null;
+      const secondId = prelimFinished ? standings.MAIN[1]?.team?.id || null : null;
+      const thirdId = prelimFinished ? standings.MAIN[2]?.team?.id || null : null;
+      const fourthId = prelimFinished ? standings.MAIN[3]?.team?.id || null : null;
+
+      return matches.map((m) => {
+        if (m.id === 7) {
+          return {
+            ...m,
+            homeId: m.homeId || thirdId,
+            awayId: m.awayId || fourthId,
+          };
+        }
+        if (m.id === 8) {
+          return {
+            ...m,
+            homeId: m.homeId || firstId,
+            awayId: m.awayId || secondId,
+          };
+        }
+        return m;
+      });
+    }
+
     const groupAFinished =
       matches
         .filter((m) => m.group === "A")
@@ -527,6 +719,26 @@ export default function App() {
     const a2 = groupAFinished ? standings.A[1]?.team?.id || null : null;
     const b1 = groupBFinished ? standings.B[0]?.team?.id || null : null;
     const b2 = groupBFinished ? standings.B[1]?.team?.id || null : null;
+
+    const getWinnerLoser = (match) => {
+      if (
+        !match ||
+        match.status !== "finished" ||
+        match.homeScore === null ||
+        match.awayScore === null ||
+        match.homeScore === "" ||
+        match.awayScore === "" ||
+        !match.homeId ||
+        !match.awayId
+      ) {
+        return { winnerId: null, loserId: null };
+      }
+      const hs = Number(match.homeScore);
+      const as = Number(match.awayScore);
+      if (hs > as) return { winnerId: match.homeId, loserId: match.awayId };
+      if (as > hs) return { winnerId: match.awayId, loserId: match.homeId };
+      return { winnerId: null, loserId: null };
+    };
 
     const baseKo = matches.map((m) => {
       if (m.id === 13) {
@@ -548,8 +760,8 @@ export default function App() {
 
     const sf1 = baseKo.find((m) => m.id === 13);
     const sf2 = baseKo.find((m) => m.id === 14);
-    const res1 = getMatchWinnerLoser(sf1);
-    const res2 = getMatchWinnerLoser(sf2);
+    const res1 = getWinnerLoser(sf1);
+    const res2 = getWinnerLoser(sf2);
 
     return baseKo.map((m) => {
       if (m.id === 15) {
@@ -568,7 +780,7 @@ export default function App() {
       }
       return m;
     });
-  }, [matches, standings]);
+  }, [activeSport, matches, standings]);
 
   const topScorers = useMemo(() => {
     const map = new Map();
@@ -709,11 +921,10 @@ export default function App() {
           }
         : m
     );
-    setMatches(nextMatches);
-    syncToCloud(teams, nextMatches, leagueLogo);
+    updateSportData(activeSport, (cur) => ({ ...cur, matches: nextMatches }), true);
     setEditingMatchId(null);
     setMatchDraft(null);
-    showToast("تم حفظ النتيجة والهدافين وبوستر رجل المباراة");
+    showToast("تم حفظ النتيجة والهدافين وبوستر الأفضل في المباراة");
   };
 
   const applyWalkover = (winnerSide) => {
@@ -739,8 +950,13 @@ export default function App() {
         ? `${hName} (${match.homeScore}) - (${match.awayScore}) ${aName}`
         : `${hName} vs ${aName}`;
 
+    const headerTitle =
+      activeSport === "handball"
+        ? "🤾‍♀️ دوري كرة اليد للبنات — INNOVO 2026"
+        : "⚽ INNOVO SPORTS LEAGUE 2026–2027 (4×4)";
+
     const lines = [
-      `⚽ INNOVO SPORTS LEAGUE 2026–2027 (4×4)`,
+      headerTitle,
       `📌 ${match.stage} • ${match.date}`,
       `🏆 النتيجة: ${scoreText}`,
     ];
@@ -753,7 +969,7 @@ export default function App() {
     }
 
     if (match.motmPoster) {
-      lines.push(`⭐ بوستر رجل المباراة متاح على الموقع`);
+      lines.push(`⭐ بوستر أفضل لاعبة/لاعب متاح على الموقع`);
     }
 
     lines.push(`🔗 ${window.location.href}`);
@@ -779,15 +995,15 @@ export default function App() {
   const remainingCount = matches.length - finishedCount;
 
   const exportBackup = () => {
-    const data = JSON.stringify({ teams, matches, leagueLogo }, null, 2);
+    const data = JSON.stringify({ leagues: leaguesData }, null, 2);
     const blob = new Blob([data], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "innovo-school-league-2026-backup.json";
+    a.download = "innovo-school-league-2026-all-sports-backup.json";
     a.click();
     URL.revokeObjectURL(url);
-    showToast("تم تحميل نسخة احتياطية JSON");
+    showToast("تم تحميل نسخة احتياطية JSON للبطولتين");
   };
 
   const importBackup = (e) => {
@@ -797,20 +1013,23 @@ export default function App() {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        const nextTeams = Array.isArray(parsed.teams) ? parsed.teams : teams;
-        const nextMatches = Array.isArray(parsed.matches)
-          ? parsed.matches.map((m) => ({
-              ...m,
-              scorers: Array.isArray(m.scorers) ? m.scorers : [],
-              motmPoster: typeof m.motmPoster === "string" ? m.motmPoster : "",
-            }))
-          : matches;
-        const nextLogo =
-          typeof parsed.leagueLogo === "string" ? parsed.leagueLogo : leagueLogo;
-        setTeams(nextTeams);
-        setMatches(nextMatches);
-        setLeagueLogo(nextLogo);
-        syncToCloud(nextTeams, nextMatches, nextLogo);
+        const nextLeagues = parsed.leagues
+          ? {
+              football: normalizeSportBundle(
+                parsed.leagues.football,
+                DEFAULT_LEAGUES_DATA.football
+              ),
+              handball: normalizeSportBundle(
+                parsed.leagues.handball,
+                DEFAULT_LEAGUES_DATA.handball
+              ),
+            }
+          : {
+              football: normalizeSportBundle(parsed, leaguesData.football),
+              handball: leaguesData.handball,
+            };
+        setLeaguesData(nextLeagues);
+        syncToCloud(nextLeagues);
         showToast("تم استعادة النسخة الاحتياطية ومزامنتها");
       } catch {
         showToast("ملف النسخة الاحتياطية غير صالح");
@@ -819,18 +1038,17 @@ export default function App() {
     reader.readAsText(file);
   };
 
-  const resetAllData = () => {
+  const resetCurrentSportData = () => {
     if (!isAdmin) return;
+    const sportLabel =
+      activeSport === "handball" ? "دوري كرة اليد للبنات" : "دوري كرة القدم للبنين";
     if (
       window.confirm(
-        "هل أنت متأكد من إعادة ضبط جميع النتائج والهدافين والفرق واللوجو إلى الوضع الافتراضي؟"
+        `هل أنت متأكد من إعادة ضبط جميع نتائج وهدافي وفرق ولوجو (${sportLabel}) إلى الوضع الافتراضي؟`
       )
     ) {
-      setTeams(INITIAL_TEAMS);
-      setMatches(INITIAL_MATCHES);
-      setLeagueLogo("");
-      syncToCloud(INITIAL_TEAMS, INITIAL_MATCHES, "");
-      showToast("تمت إعادة الضبط للوضع الافتراضي");
+      updateSportData(activeSport, DEFAULT_LEAGUES_DATA[activeSport], true);
+      showToast(`تمت إعادة ضبط ${sportLabel} للوضع الافتراضي`);
     }
   };
 
@@ -884,6 +1102,19 @@ export default function App() {
     [resolvedMatches]
   );
 
+  const sportTitle =
+    activeSport === "handball"
+      ? "INNOVO HANDBALL LEAGUE (GIRLS)"
+      : "INNOVO SPORTS LEAGUE 2026–2027";
+
+  const sportBadge =
+    activeSport === "handball" ? "كرة يد • بنات (4 فرق)" : "4 × 4 • بنين";
+
+  const sportSubtitle =
+    activeSport === "handball"
+      ? "Innovo Applied Technology School • 30 نوفمبر - 31 ديسمبر 2026 • 10:30 - 10:55 ص"
+      : "Innovo Applied Technology School • DISCIPLINE • TEAMWORK • CHAMPIONSHIP";
+
   return (
     <div
       dir="rtl"
@@ -929,21 +1160,33 @@ export default function App() {
                     className="h-14 w-14 rounded-2xl border border-slate-200 object-cover bg-white shadow-sm"
                   />
                 ) : (
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-700 to-blue-500 text-white shadow-sm">
+                  <div
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-sm ${
+                      activeSport === "handball"
+                        ? "bg-gradient-to-br from-rose-600 to-pink-500"
+                        : "bg-gradient-to-br from-blue-700 to-blue-500"
+                    }`}
+                  >
                     <Trophy className="h-7 w-7" />
                   </div>
                 )}
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                      INNOVO SPORTS LEAGUE 2026–2027
+                      {sportTitle}
                     </h1>
-                    <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-blue-700 border border-blue-200">
-                      4 × 4
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-bold border ${
+                        activeSport === "handball"
+                          ? "bg-rose-50 text-rose-700 border-rose-200"
+                          : "bg-blue-50 text-blue-700 border-blue-200"
+                      }`}
+                    >
+                      {sportBadge}
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs sm:text-sm text-slate-500">
-                    Innovo Applied Technology School • DISCIPLINE • TEAMWORK • CHAMPIONSHIP
+                    {sportSubtitle}
                   </p>
                 </div>
               </div>
@@ -977,10 +1220,46 @@ export default function App() {
               </div>
             </div>
 
+            {/* مبدل البطولات: كرة القدم (بنين) / كرة اليد (بنات) */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50/95 p-2">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleSwitchSport("football")}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition ${
+                    activeSport === "football"
+                      ? "bg-blue-700 text-white shadow-sm"
+                      : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                  }`}
+                >
+                  <span>⚽ دوري كرة القدم (بنين • 4×4)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSwitchSport("handball")}
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold transition ${
+                    activeSport === "handball"
+                      ? "bg-rose-600 text-white shadow-sm"
+                      : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-100"
+                  }`}
+                >
+                  <span>🤾‍♀️ دوري كرة اليد (بنات)</span>
+                </button>
+              </div>
+
+              <span className="px-2 text-[11px] font-semibold text-slate-500">
+                {activeSport === "handball"
+                  ? "شوطان × 10 د + 5 د استراحة • ملعب واحد (10:30 - 10:55 ص)"
+                  : "8 فرق • مجموعتان • نصف نهائي ونهائي"}
+              </span>
+            </div>
+
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
                 <div className="text-xs text-slate-500">إجمالي المباريات</div>
-                <div className="mt-1 text-lg font-extrabold text-slate-900">16 مباراة</div>
+                <div className="mt-1 text-lg font-extrabold text-slate-900">
+                  {matches.length} مباريات
+                </div>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-3">
                 <div className="text-xs text-slate-500">المباريات المنتهية</div>
@@ -1024,19 +1303,25 @@ export default function App() {
                   }`}
                 >
                   <Trophy className="h-4 w-4" />
-                  <span>ترتيب المجموعات</span>
+                  <span>
+                    {activeSport === "handball"
+                      ? "ترتيب الدور التمهيدي"
+                      : "ترتيب المجموعات"}
+                  </span>
                 </button>
-                <button
-                  onClick={() => setActiveTab("knockout")}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
-                    activeTab === "knockout"
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
-                >
-                  <GitBranch className="h-4 w-4" />
-                  <span>الأدوار الإقصائية</span>
-                </button>
+                {activeSport === "football" && (
+                  <button
+                    onClick={() => setActiveTab("knockout")}
+                    className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
+                      activeTab === "knockout"
+                        ? "bg-blue-600 text-white shadow-sm"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    }`}
+                  >
+                    <GitBranch className="h-4 w-4" />
+                    <span>الأدوار الإقصائية</span>
+                  </button>
+                )}
                 <button
                   onClick={() => setActiveTab("scorers")}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold transition ${
@@ -1057,7 +1342,11 @@ export default function App() {
                   }`}
                 >
                   <Users className="h-4 w-4" />
-                  <span>الفرق واللاعبون</span>
+                  <span>
+                    {activeSport === "handball"
+                      ? "الفرق واللاعبات"
+                      : "الفرق واللاعبون"}
+                  </span>
                 </button>
                 {isAdmin && (
                   <button
@@ -1111,45 +1400,88 @@ export default function App() {
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
           {activeTab === "matches" && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
-                    <Filter className="h-3.5 w-3.5" />
-                    تصفية:
-                  </span>
-                  {[
-                    { id: "ALL", label: "الكل (16)" },
-                    { id: "A", label: "Group A" },
-                    { id: "B", label: "Group B" },
-                    { id: "KO", label: "الأدوار الإقصائية" },
-                  ].map((f) => (
-                    <button
-                      key={f.id}
-                      onClick={() => setGroupFilter(f.id)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                        groupFilter === f.id
-                          ? "bg-slate-900 text-white"
-                          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                      }`}
-                    >
-                      {f.label}
-                    </button>
-                  ))}
-                </div>
+              {activeSport === "football" && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+                      <Filter className="h-3.5 w-3.5" />
+                      تصفية:
+                    </span>
+                    {[
+                      { id: "ALL", label: "الكل (16)" },
+                      { id: "A", label: "Group A" },
+                      { id: "B", label: "Group B" },
+                      { id: "KO", label: "الأدوار الإقصائية" },
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        onClick={() => setGroupFilter(f.id)}
+                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                          groupFilter === f.id
+                            ? "bg-slate-900 text-white"
+                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
 
-                <select
-                  value={teamFilter}
-                  onChange={(e) => setTeamFilter(e.target.value)}
-                  className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none"
-                >
-                  <option value="ALL">كل الفرق</option>
-                  {teams.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.name} (Group {t.group})
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  <select
+                    value={teamFilter}
+                    onChange={(e) => setTeamFilter(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-blue-500 focus:outline-none"
+                  >
+                    <option value="ALL">كل الفرق</option>
+                    {teams.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name} (Group {t.group})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {activeSport === "handball" && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200/80 bg-white/95 backdrop-blur-sm p-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
+                      <Filter className="h-3.5 w-3.5 text-rose-600" />
+                      المرحلة:
+                    </span>
+                    {[
+                      { id: "ALL", label: "الكل (8 مباريات)" },
+                      { id: "MAIN", label: "الدور التمهيدي (6)" },
+                      { id: "KO", label: "الثالث والرابع والنهائي (2)" },
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        onClick={() => setGroupFilter(f.id)}
+                        className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                          groupFilter === f.id
+                            ? "bg-rose-600 text-white"
+                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <select
+                    value={teamFilter}
+                    onChange={(e) => setTeamFilter(e.target.value)}
+                    className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 focus:border-rose-500 focus:outline-none"
+                  >
+                    <option value="ALL">كل الفرق الأربعة</option>
+                    {teams.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div className="space-y-3">
                 {filteredMatches.map((match) => {
@@ -1298,7 +1630,7 @@ export default function App() {
                                   type="button"
                                   onClick={() =>
                                     setPreviewPosterModal({
-                                      title: `رجل المباراة • مباراة #${match.id}`,
+                                      title: `رجل/أفضل لاعب المباراة • مباراة #${match.id}`,
                                       subtitle: `${homeTeam?.name || match.homeLabel} vs ${
                                         awayTeam?.name || match.awayLabel
                                       }`,
@@ -1309,7 +1641,7 @@ export default function App() {
                                 >
                                   <img
                                     src={match.motmPoster}
-                                    alt="رجل المباراة"
+                                    alt="بوستر رجل المباراة"
                                     className="h-7 w-7 rounded-md object-cover border border-amber-300"
                                   />
                                   <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
@@ -1436,10 +1768,10 @@ export default function App() {
                             <div className="flex flex-wrap items-center justify-between gap-3">
                               <div>
                                 <div className="text-xs font-extrabold text-amber-950">
-                                  ⭐ رجل المباراة (بوستر الطالب)
+                                  ⭐ رجل المباراة (بوستر الطالب / الطالبة)
                                 </div>
                                 <p className="text-[11px] text-amber-800">
-                                  ارفع صورة البوستر المصمم للطالب الحاصل على رجل المباراة
+                                  ارفع صورة البوستر المصمم للحاصل على جائزة المباراة
                                 </p>
                               </div>
 
@@ -1491,7 +1823,7 @@ export default function App() {
                                   alt="معاينة بوستر رجل المباراة"
                                   onClick={() =>
                                     setPreviewPosterModal({
-                                      title: `رجل المباراة • مباراة #${match.id}`,
+                                      title: `رجل/أفضل لاعب المباراة • مباراة #${match.id}`,
                                       subtitle: `${homeTeam?.name || match.homeLabel} vs ${
                                         awayTeam?.name || match.awayLabel
                                       }`,
@@ -1543,7 +1875,7 @@ export default function App() {
                                 onChange={(e) => setScorerPlayerName(e.target.value)}
                                 className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800"
                               >
-                                <option value="">اختر اللاعب</option>
+                                <option value="">اختر اللاعب / اللاعبة</option>
                                 {(getTeam(scorerTeamId)?.players || []).map((pl, i) => {
                                   const clean = cleanPlayerName(pl);
                                   return (
@@ -1661,7 +1993,7 @@ export default function App() {
                               onChange={(e) =>
                                 setMatchDraft({ ...matchDraft, note: e.target.value })
                               }
-                              placeholder="مثال: ركلات ترجيح / انسحاب / إيقاف..."
+                              placeholder="مثال: رميات ترجيح (7 أمتار) / انسحاب..."
                               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
                             />
                           </div>
@@ -1702,7 +2034,96 @@ export default function App() {
             </div>
           )}
 
-          {activeTab === "standings" && (
+          {activeTab === "standings" && activeSport === "handball" && (
+            <div className="space-y-4">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm shadow-sm">
+                <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-extrabold text-slate-900">
+                    جدول رصد النتائج والترتيب العام — الدور التمهيدي (كرة يد بنات)
+                  </h2>
+                  <span className="text-xs font-semibold text-emerald-700">
+                    الأول والثاني للنهائي • الثالث والرابع لمباراة المركز الثالث
+                  </span>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-right text-xs sm:text-sm">
+                    <thead className="bg-slate-100/80 text-slate-600">
+                      <tr>
+                        <th className="px-3 py-2.5 font-bold">#</th>
+                        <th className="px-3 py-2.5 font-bold">الفريق</th>
+                        <th className="px-2 py-2.5 text-center font-bold">لعب</th>
+                        <th className="px-2 py-2.5 text-center font-bold">فاز</th>
+                        <th className="px-2 py-2.5 text-center font-bold">تعادل</th>
+                        <th className="px-2 py-2.5 text-center font-bold">خسر</th>
+                        <th className="px-2 py-2.5 text-center font-bold">له</th>
+                        <th className="px-2 py-2.5 text-center font-bold">عليه</th>
+                        <th className="px-2 py-2.5 text-center font-bold">الفارق</th>
+                        <th className="px-3 py-2.5 text-center font-extrabold text-rose-700">
+                          النقاط
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {standings.MAIN.map((row, idx) => (
+                        <tr
+                          key={row.team.id}
+                          className={idx < 2 ? "bg-emerald-50/40" : ""}
+                        >
+                          <td className="px-3 py-2.5 font-bold">
+                            <span
+                              className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs ${
+                                idx < 2
+                                  ? "bg-emerald-600 text-white"
+                                  : "bg-slate-100 text-slate-700"
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                          </td>
+                          <td className="px-3 py-2.5">{renderTeamBadge(row.team)}</td>
+                          <td className="px-2 py-2.5 text-center font-semibold">
+                            {row.played}
+                          </td>
+                          <td className="px-2 py-2.5 text-center text-emerald-700 font-bold">
+                            {row.won}
+                          </td>
+                          <td className="px-2 py-2.5 text-center text-slate-600">
+                            {row.drawn}
+                          </td>
+                          <td className="px-2 py-2.5 text-center text-rose-600">
+                            {row.lost}
+                          </td>
+                          <td className="px-2 py-2.5 text-center text-slate-700">
+                            {row.gf}
+                          </td>
+                          <td className="px-2 py-2.5 text-center text-slate-700">
+                            {row.ga}
+                          </td>
+                          <td className="px-2 py-2.5 text-center font-bold">
+                            {row.gd > 0 ? `+${row.gd}` : row.gd}
+                          </td>
+                          <td className="px-3 py-2.5 text-center text-base font-extrabold text-rose-700">
+                            {row.points}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-3 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong>النقاط:</strong> الفوز = 2 نقطة | التعادل = 1 نقطة | الخسارة = 0 نقطة.
+                </span>
+                <span>
+                  <strong>حسم التعادل:</strong> (1) المواجهة المباشرة ← (2) فارق الأهداف العام ← (3) الأكثر تسجيلاً للأهداف.
+                </span>
+              </div>
+            </div>
+          )}
+
+          {activeTab === "standings" && activeSport === "football" && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 {[
@@ -1803,7 +2224,7 @@ export default function App() {
             </div>
           )}
 
-          {activeTab === "knockout" && (
+          {activeTab === "knockout" && activeSport === "football" && (
             <div className="space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1875,7 +2296,7 @@ export default function App() {
 
               {topScorers.length === 0 ? (
                 <div className="p-8 text-center text-sm text-slate-500">
-                  لم يتم تسجيل أهداف للاعبين حتى الآن. عند تعديل أي مباراة وإضافة مسجّلي الأهداف سيظهر الترتيب هنا مباشرة.
+                  لم يتم تسجيل أهداف حتى الآن. عند تعديل أي مباراة وإضافة مسجّلي الأهداف سيظهر الترتيب هنا مباشرة.
                 </div>
               ) : (
                 <div className="overflow-x-auto">
@@ -1883,7 +2304,9 @@ export default function App() {
                     <thead className="bg-slate-100/80 text-slate-600">
                       <tr>
                         <th className="px-4 py-2.5 font-bold">#</th>
-                        <th className="px-4 py-2.5 font-bold">اللاعب</th>
+                        <th className="px-4 py-2.5 font-bold">
+                          {activeSport === "handball" ? "اللاعبة" : "اللاعب"}
+                        </th>
                         <th className="px-4 py-2.5 font-bold">الفريق</th>
                         <th className="px-4 py-2.5 text-center font-extrabold text-blue-700">
                           الأهداف
@@ -1936,7 +2359,7 @@ export default function App() {
                     <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                       {renderTeamBadge(team)}
                       <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-600">
-                        Group {team.group}
+                        {team.group === "MAIN" ? "دوري" : `Group ${team.group}`}
                       </span>
                     </div>
                     <ul className="mt-3 space-y-1.5 text-xs text-slate-700">
@@ -1971,7 +2394,7 @@ export default function App() {
             <div className="space-y-6">
               <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-5 shadow-sm">
                 <h2 className="text-base font-extrabold text-slate-900">
-                  شعار البطولة والمزامنة والنسخ الاحتياطي
+                  شعار البطولة الحالية ({activeSport === "handball" ? "كرة يد بنات" : "كرة قدم بنين"}) والمزامنة
                 </h2>
                 <div className="mt-4 flex flex-wrap items-center gap-4">
                   <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100">
@@ -1983,8 +2406,11 @@ export default function App() {
                       className="hidden"
                       onChange={(e) =>
                         handleImageUpload(e, (imgData) => {
-                          setLeagueLogo(imgData);
-                          syncToCloud(teams, matches, imgData);
+                          updateSportData(
+                            activeSport,
+                            (cur) => ({ ...cur, leagueLogo: imgData }),
+                            true
+                          );
                         })
                       }
                     />
@@ -1992,10 +2418,13 @@ export default function App() {
 
                   {leagueLogo && (
                     <button
-                      onClick={() => {
-                        setLeagueLogo("");
-                        syncToCloud(teams, matches, "");
-                      }}
+                      onClick={() =>
+                        updateSportData(
+                          activeSport,
+                          (cur) => ({ ...cur, leagueLogo: "" }),
+                          true
+                        )
+                      }
                       className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
                     >
                       إزالة الشعار
@@ -2004,8 +2433,8 @@ export default function App() {
 
                   <button
                     onClick={() => {
-                      syncToCloud(teams, matches, leagueLogo);
-                      showToast("تمت مزامنة كل البيانات مع السحابة الآن");
+                      syncToCloud(leaguesData);
+                      showToast("تمت مزامنة البطولتين مع السحابة الآن");
                     }}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
                   >
@@ -2033,11 +2462,11 @@ export default function App() {
                   </label>
 
                   <button
-                    onClick={resetAllData}
+                    onClick={resetCurrentSportData}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-100"
                   >
                     <RotateCcw className="h-4 w-4" />
-                    <span>إعادة ضبط الكل</span>
+                    <span>إعادة ضبط البطولة الحالية</span>
                   </button>
                 </div>
               </div>
@@ -2074,8 +2503,11 @@ export default function App() {
                             const updated = teams.map((t) =>
                               t.id === team.id ? { ...t, name: e.target.value } : t
                             );
-                            setTeams(updated);
-                            syncToCloud(updated, matches, leagueLogo);
+                            updateSportData(
+                              activeSport,
+                              (cur) => ({ ...cur, teams: updated }),
+                              true
+                            );
                           }}
                           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold"
                         />
@@ -2089,8 +2521,11 @@ export default function App() {
                             const updated = teams.map((t) =>
                               t.id === team.id ? { ...t, color: e.target.value } : t
                             );
-                            setTeams(updated);
-                            syncToCloud(updated, matches, leagueLogo);
+                            updateSportData(
+                              activeSport,
+                              (cur) => ({ ...cur, teams: updated }),
+                              true
+                            );
                           }}
                           className="h-8 w-8 cursor-pointer rounded border border-slate-300 bg-white"
                           title="لون الفريق"
@@ -2106,8 +2541,11 @@ export default function App() {
                                 const updated = teams.map((t) =>
                                   t.id === team.id ? { ...t, logo: imgData } : t
                                 );
-                                setTeams(updated);
-                                syncToCloud(updated, matches, leagueLogo);
+                                updateSportData(
+                                  activeSport,
+                                  (cur) => ({ ...cur, teams: updated }),
+                                  true
+                                );
                               })
                             }
                           />
@@ -2120,10 +2558,10 @@ export default function App() {
 
               <div className="rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-5 shadow-sm">
                 <h2 className="text-base font-extrabold text-slate-900">
-                  تعديل قوائم لاعبي الفرق
+                  تعديل قوائم {activeSport === "handball" ? "لاعبات" : "لاعبي"} الفرق
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
-                  عدّل اسم أي لاعب، أضف لاعباً جديداً، أو احذف لاعباً — يتم الحفظ والمزامنة تلقائياً.
+                  عدّل اسم أي {activeSport === "handball" ? "لاعبة" : "لاعب"}، أضف جديداً، أو احذف — يتم الحفظ والمزامنة تلقائياً.
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -2134,10 +2572,10 @@ export default function App() {
                     >
                       <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
                         <span className="font-extrabold text-sm text-slate-900">
-                          {team.name} (Group {team.group})
+                          {team.name}
                         </span>
                         <span className="text-xs font-semibold text-slate-500">
-                          {team.players.length} لاعبين
+                          {team.players.length}
                         </span>
                       </div>
 
@@ -2158,8 +2596,11 @@ export default function App() {
                                   nextPlayers[pIdx] = val;
                                   return { ...t, players: nextPlayers };
                                 });
-                                setTeams(updated);
-                                syncToCloud(updated, matches, leagueLogo);
+                                updateSportData(
+                                  activeSport,
+                                  (cur) => ({ ...cur, teams: updated }),
+                                  true
+                                );
                               }}
                               className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800"
                             />
@@ -2173,12 +2614,15 @@ export default function App() {
                                     players: t.players.filter((_, idx) => idx !== pIdx),
                                   };
                                 });
-                                setTeams(updated);
-                                syncToCloud(updated, matches, leagueLogo);
-                                showToast("تم حذف اللاعب");
+                                updateSportData(
+                                  activeSport,
+                                  (cur) => ({ ...cur, teams: updated }),
+                                  true
+                                );
+                                showToast("تم الحذف");
                               }}
                               className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50"
-                              title="حذف اللاعب"
+                              title="حذف"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -2196,7 +2640,7 @@ export default function App() {
                               [team.id]: e.target.value,
                             })
                           }
-                          placeholder="اسم لاعب جديد..."
+                          placeholder="اسم جديد..."
                           className="flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
                         />
                         <button
@@ -2209,10 +2653,13 @@ export default function App() {
                                 ? { ...t, players: [...t.players, nameToAdd] }
                                 : t
                             );
-                            setTeams(updated);
-                            syncToCloud(updated, matches, leagueLogo);
+                            updateSportData(
+                              activeSport,
+                              (cur) => ({ ...cur, teams: updated }),
+                              true
+                            );
                             setNewPlayerDrafts({ ...newPlayerDrafts, [team.id]: "" });
-                            showToast("تمت إضافة اللاعب للفريق");
+                            showToast("تمت الإضافة للفريق");
                           }}
                           className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
                         >
