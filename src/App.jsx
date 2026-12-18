@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   Trophy,
   Calendar,
@@ -26,10 +26,11 @@ import {
   Star,
   GitBranch,
   MessageSquareShare,
+  RefreshCw,
 } from "lucide-react";
 
 const FIREBASE_DB_URL =
-  "https://innovo-school-league-default-rtdb.europe-west1.firebasedatabase.app";
+  "https://innovo-league-v2-default-rtdb.europe-west1.firebasedatabase.app";
 
 const POSTER_BG_URL =
   "https://raw.githubusercontent.com/ogouda27-pixel/innovo-school-league/main/poster.jpg";
@@ -289,6 +290,23 @@ const normalizeSportBundle = (raw, fallback) => ({
     typeof raw?.leagueLogo === "string" ? raw.leagueLogo : fallback.leagueLogo,
 });
 
+const parseCloudPayload = (data, fallbackLeagues) => {
+  const root = data?.leagueData || data;
+  if (!root || typeof root !== "object") return fallbackLeagues;
+
+  const fbRaw = root.leagues?.football || {
+    teams: root.teams,
+    matches: root.matches,
+    leagueLogo: root.leagueLogo,
+  };
+  const hbRaw = root.leagues?.handball || fallbackLeagues.handball;
+
+  return {
+    football: normalizeSportBundle(fbRaw, fallbackLeagues.football),
+    handball: normalizeSportBundle(hbRaw, fallbackLeagues.handball),
+  };
+};
+
 const loadInitialLeagues = () => {
   try {
     const savedUnified = localStorage.getItem("innovo_2026_unified_leagues");
@@ -328,7 +346,6 @@ const loadInitialLeagues = () => {
 
 export default function App() {
   const [activeSport, setActiveSport] = useState("football");
-
   const [leaguesData, setLeaguesData] = useState(loadInitialLeagues);
 
   const [adminCreds, setAdminCreds] = useState(() => {
@@ -356,6 +373,7 @@ export default function App() {
   const [newPlayerDrafts, setNewPlayerDrafts] = useState({});
   const [previewPosterModal, setPreviewPosterModal] = useState(null);
   const [toastMsg, setToastMsg] = useState("");
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [cloudStatus, setCloudStatus] = useState(
     isCloudConfigured() ? "connected" : "local"
   );
@@ -435,44 +453,34 @@ export default function App() {
     }
   };
 
-  useEffect(() => {
+  const pullFromCloud = useCallback(async (showFeedback = false) => {
     if (!isCloudConfigured()) return;
-
-    let active = true;
-    const pullFromCloud = async () => {
-      try {
-        const res = await fetch(`${FIREBASE_DB_URL}/leagueData.json`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!active || !data) return;
-
-        if (!isAdmin) {
-          setLeaguesData((prev) => {
-            const fbRaw = data.leagues?.football || {
-              teams: data.teams,
-              matches: data.matches,
-              leagueLogo: data.leagueLogo,
-            };
-            const hbRaw = data.leagues?.handball || prev.handball;
-            return {
-              football: normalizeSportBundle(fbRaw, prev.football),
-              handball: normalizeSportBundle(hbRaw, prev.handball),
-            };
-          });
-        }
-        setCloudStatus("connected");
-      } catch {
-        if (active) setCloudStatus("local");
+    if (showFeedback) setIsRefreshing(true);
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/leagueData.json`);
+      if (!res.ok) {
+        setCloudStatus("local");
+        if (showFeedback) showToast("تعذر التحديث من السحابة حالياً");
+        return;
       }
-    };
+      const data = await res.json();
+      if (data) {
+        setLeaguesData((prev) => parseCloudPayload(data, prev));
+      }
+      setCloudStatus("connected");
+      if (showFeedback) showToast("تم تحديث النتائج من السحابة");
+    } catch {
+      setCloudStatus("local");
+      if (showFeedback) showToast("تعذر التحديث من السحابة حالياً");
+    } finally {
+      if (showFeedback) setIsRefreshing(false);
+    }
+  }, []);
 
-    pullFromCloud();
-    const interval = setInterval(pullFromCloud, 5000);
-    return () => {
-      active = false;
-      clearInterval(interval);
-    };
-  }, [isAdmin]);
+  // قراءة واحدة فقط عند فتح الصفحة لتجنب تجاوز حصة التحميل المجانية
+  useEffect(() => {
+    pullFromCloud(false);
+  }, [pullFromCloud]);
 
   const updateSportData = (sportKey, updater, shouldSync = true) => {
     setLeaguesData((prev) => {
@@ -1013,21 +1021,7 @@ export default function App() {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        const nextLeagues = parsed.leagues
-          ? {
-              football: normalizeSportBundle(
-                parsed.leagues.football,
-                DEFAULT_LEAGUES_DATA.football
-              ),
-              handball: normalizeSportBundle(
-                parsed.leagues.handball,
-                DEFAULT_LEAGUES_DATA.handball
-              ),
-            }
-          : {
-              football: normalizeSportBundle(parsed, leaguesData.football),
-              handball: leaguesData.handball,
-            };
+        const nextLeagues = parseCloudPayload(parsed, leaguesData);
         setLeaguesData(nextLeagues);
         syncToCloud(nextLeagues);
         showToast("تم استعادة النسخة الاحتياطية ومزامنتها");
@@ -1193,6 +1187,21 @@ export default function App() {
 
               <div className="flex flex-wrap items-center gap-2">
                 <button
+                  type="button"
+                  onClick={() => pullFromCloud(true)}
+                  disabled={isRefreshing}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 text-emerald-600 ${
+                      isRefreshing ? "animate-spin" : ""
+                    }`}
+                  />
+                  <span>{isRefreshing ? "جاري التحديث..." : "تحديث النتائج"}</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={handleCopyLink}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
@@ -1202,6 +1211,7 @@ export default function App() {
 
                 {isAdmin ? (
                   <button
+                    type="button"
                     onClick={handleLogout}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-rose-700"
                   >
@@ -1210,6 +1220,7 @@ export default function App() {
                   </button>
                 ) : (
                   <button
+                    type="button"
                     onClick={() => setShowLoginModal(true)}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition hover:bg-slate-800"
                   >
@@ -1220,7 +1231,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* مبدل البطولات: كرة القدم (بنين) / كرة اليد (بنات) */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50/95 p-2">
               <div className="flex flex-wrap gap-2">
                 <button
@@ -1374,7 +1384,7 @@ export default function App() {
                   />
                   <span>
                     {cloudStatus === "connected"
-                      ? "مزامنة سحابية حية"
+                      ? "متصل بالسحابة (تحديث يدوي)"
                       : "تخزين محلي"}
                   </span>
                 </div>
@@ -1771,7 +1781,7 @@ export default function App() {
                                   ⭐ رجل المباراة (بوستر الطالب / الطالبة)
                                 </div>
                                 <p className="text-[11px] text-amber-800">
-                                  ارفع صورة البوستر المصمم للحاصل على جائزة المباراة
+                                  ارفع صورة مضغوطة أو ضع رابط صورة مباشر لتقليل استهلاك البيانات
                                 </p>
                               </div>
 
@@ -1815,6 +1825,23 @@ export default function App() {
                                 )}
                               </div>
                             </div>
+
+                            <input
+                              type="text"
+                              value={
+                                matchDraft.motmPoster?.startsWith("data:")
+                                  ? ""
+                                  : matchDraft.motmPoster || ""
+                              }
+                              onChange={(e) =>
+                                setMatchDraft({
+                                  ...matchDraft,
+                                  motmPoster: e.target.value.trim(),
+                                })
+                              }
+                              placeholder="أو الصق رابط صورة مباشر (مثال: https://.../poster.jpg)"
+                              className="mt-2.5 w-full rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs"
+                            />
 
                             {matchDraft.motmPoster && (
                               <div className="mt-3 flex items-center gap-3">
