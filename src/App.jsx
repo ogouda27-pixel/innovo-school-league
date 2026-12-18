@@ -273,22 +273,31 @@ const cleanPlayerName = (name = "") => name.replace(/\s*\(C\)\s*$/i, "").trim();
 const isCloudConfigured = () =>
   FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("YOUR-PROJECT-ID");
 
+const toArraySafe = (val) => {
+  if (Array.isArray(val)) return val.filter(Boolean);
+  if (val && typeof val === "object") return Object.values(val).filter(Boolean);
+  return [];
+};
+
 const normalizeMatchItem = (m) => ({
   ...m,
-  scorers: Array.isArray(m.scorers) ? m.scorers : [],
-  motmPoster: typeof m.motmPoster === "string" ? m.motmPoster : "",
+  scorers: toArraySafe(m?.scorers),
+  motmPoster: typeof m?.motmPoster === "string" ? m.motmPoster : "",
 });
 
-const normalizeSportBundle = (raw, fallback) => ({
-  teams:
-    Array.isArray(raw?.teams) && raw.teams.length > 0 ? raw.teams : fallback.teams,
-  matches:
-    Array.isArray(raw?.matches) && raw.matches.length > 0
-      ? raw.matches.map(normalizeMatchItem)
-      : fallback.matches,
-  leagueLogo:
-    typeof raw?.leagueLogo === "string" ? raw.leagueLogo : fallback.leagueLogo,
-});
+const normalizeSportBundle = (raw, fallback) => {
+  const rawTeams = toArraySafe(raw?.teams);
+  const rawMatches = toArraySafe(raw?.matches);
+  return {
+    teams: rawTeams.length > 0 ? rawTeams : fallback.teams,
+    matches:
+      rawMatches.length > 0
+        ? rawMatches.map(normalizeMatchItem)
+        : fallback.matches,
+    leagueLogo:
+      typeof raw?.leagueLogo === "string" ? raw.leagueLogo : fallback.leagueLogo,
+  };
+};
 
 const parseCloudPayload = (data, fallbackLeagues) => {
   const root = data?.leagueData || data;
@@ -331,9 +340,9 @@ const loadInitialLeagues = () => {
     const legacyLogo = localStorage.getItem("innovo_2026_logo");
     return {
       football: {
-        teams: legacyTeams ? JSON.parse(legacyTeams) : INITIAL_FOOTBALL_TEAMS,
+        teams: legacyTeams ? toArraySafe(JSON.parse(legacyTeams)) : INITIAL_FOOTBALL_TEAMS,
         matches: legacyMatches
-          ? JSON.parse(legacyMatches).map(normalizeMatchItem)
+          ? toArraySafe(JSON.parse(legacyMatches)).map(normalizeMatchItem)
           : INITIAL_FOOTBALL_MATCHES,
         leagueLogo: typeof legacyLogo === "string" ? legacyLogo : "",
       },
@@ -457,13 +466,19 @@ export default function App() {
     if (!isCloudConfigured()) return;
     if (showFeedback) setIsRefreshing(true);
     try {
-      const res = await fetch(`${FIREBASE_DB_URL}/leagueData.json`);
-      if (!res.ok) {
-        setCloudStatus("local");
-        if (showFeedback) showToast("تعذر التحديث من السحابة حالياً");
-        return;
+      let res = await fetch(`${FIREBASE_DB_URL}/leagueData.json`);
+      let data = res.ok ? await res.json() : null;
+
+      if (!data) {
+        res = await fetch(`${FIREBASE_DB_URL}/.json`);
+        if (!res.ok) {
+          setCloudStatus("local");
+          if (showFeedback) showToast("تعذر التحديث من السحابة حالياً");
+          return;
+        }
+        data = await res.json();
       }
-      const data = await res.json();
+
       if (data) {
         setLeaguesData((prev) => parseCloudPayload(data, prev));
       }
@@ -477,7 +492,6 @@ export default function App() {
     }
   }, []);
 
-  // قراءة واحدة فقط عند فتح الصفحة لتجنب تجاوز حصة التحميل المجانية
   useEffect(() => {
     pullFromCloud(false);
   }, [pullFromCloud]);
